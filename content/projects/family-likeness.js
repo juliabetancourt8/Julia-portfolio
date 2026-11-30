@@ -38,6 +38,13 @@ export default {
       ['Year', '2024'],
     ],
   },
+  // How the idea came together: shown as four numbered steps on the project page.
+  process: [
+    ['Insight', '[[What you noticed first: why tableware that belongs with the coffee machine?]]'],
+    ['Research', 'The SMEG brand universe: its forms, colours and small details.'],
+    ['Concept', 'One visual language shared by three small objects, so they read as one family.'],
+    ['Development', 'Form, colour and material decided together: steel, seven colourways, renders of the whole set.'],
+  ],
   story: [
     { image: { src: 'images/family-likeness/spoons.webp', alt: 'The spoon in seven colourways: black, cream, pastel blue, green, pink, red and white', ratio: '1389/558', cutout: true }, caption: 'The spoon in all seven colourways.', size: 'full' },
     { text: '[[One or two sentences: what the three pieces share that makes them a family.]]' },

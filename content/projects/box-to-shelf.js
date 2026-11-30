@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['packaging', 'sustainability'],
+  categories: ['product'],
   line: 'A shipping box that becomes the display the moment it is opened.',
   notice: null,
   approval: 'Confirm with Natulim that this can be shown and whether Costco can be named. Confirm the board material before keeping this in Sustainability.',
@@ -16,6 +16,13 @@ export default {
     ['Stage', '[[produced / proposal]]'],
   ],
   cover: { src: null, alt: 'Retail-ready boxes on a store shelf', note: 'The boxes on shelf' },
+  // How the idea came together: shown as four numbered steps on the project page.
+  process: [
+    ['Insight', '[[What the store needed: less handling, more visibility]]'],
+    ['Research', '[[Formats, shelf sizes or competitors you looked at]]'],
+    ['Concept', 'A shipping box that becomes the display the moment it is opened.'],
+    ['Development', '[[Board, print and structure, and your part in it]]'],
+  ],
   story: [
     {
       pair: [

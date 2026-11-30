@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['packaging'],
+  categories: ['product'],
   line: 'A shampoo and its dispenser, presented together as one kit for stores.',
   notice: null,
   approval: 'Confirm with Natulim which images can be shown.',
@@ -15,6 +15,13 @@ export default {
     ['Stage', '[[launched / in development / prototype]]'],
   ],
   cover: { src: 'images/first-touch/starter-kit.jpg', alt: 'Natulim kēr starter kit: refillable dispenser and Sunrise shampoo can in a cardboard pack', ratio: '1/1', note: 'The complete kit, styled on a plain surface' },
+  // How the idea came together: shown as four numbered steps on the project page.
+  process: [
+    ['Insight', '[[What the brief or the store needed: why a kit and not two products side by side]]'],
+    ['Research', '[[References, competitors or formats you looked at]]'],
+    ['Concept', 'The shampoo and its refillable dispenser presented together, as one kit for stores.'],
+    ['Development', '[[Your part: proposals, samples, materials, suppliers]]'],
+  ],
   story: [
     { image: { src: null, alt: '', ratio: '3/2', note: 'Kit contents laid out flat' }, caption: '[[One line: what is in the kit.]]', size: 'full' },
     {

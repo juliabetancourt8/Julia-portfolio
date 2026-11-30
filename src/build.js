@@ -379,17 +379,20 @@ function home(site, projects) {
 
 <section class="section" id="services">
   <div class="row services__head">
-    <h2 class="display">Product <span class="mute">and</span> packaging, <span class="mute">paper and</span> print</h2>
+    <h2 class="display">${esc(site.servicesTitle[0])} <span class="mute">${esc(site.servicesTitle[1])}</span> ${esc(site.servicesTitle[2])}</h2>
+    ${site.servicesNote ? `<p class="small services__note">${t(site.servicesNote)}</p>` : ''}
   </div>
   <ol class="row services">
     ${site.services
-      .map(
-        (s, i) => `<li class="service">
+      .map((s, i) => {
+        const count = projects.filter((p) => p.categories.includes(s.tag)).length;
+        const inner = `
       <span class="service__num">${pad(i + 1)}</span>
       <h3 class="service__title">${t(s.title)}</h3>
       <p class="small service__text">${t(s.text)}</p>
-    </li>`,
-      )
+      <span class="small service__link"${count ? '' : ' aria-hidden="true"'}>${count ? 'See projects <span aria-hidden="true">→</span>' : '&nbsp;'}</span>`;
+        return `<li class="service">${count ? `<a class="service__in" href="projects/index.html#${s.tag}">${inner}</a>` : `<div class="service__in">${inner}</div>`}</li>`;
+      })
       .join('\n    ')}
   </ol>
 </section>
@@ -397,7 +400,7 @@ function home(site, projects) {
 <section class="section" id="work">
   <div class="row section__head">
     <p class="small section__label">Selected work</p>
-    <h2 class="display">Things to see, <span class="mute">hold and choose</span></h2>
+    <h2 class="display">Ideas, <span class="mute">and how they</span> became things</h2>
   </div>
   ${workList(site, projects, '')}
 </section>
@@ -515,13 +518,24 @@ function project(site, p, index, next) {
   </div>
   ${p.notice ? `<p class="row small notice">${t(p.notice)}</p>` : ''}
   ${draft && p.approval ? `<p class="row small draft-note">Draft note · ${esc(p.approval)}</p>` : ''}
-  ${p.showcase ? showcase(p.showcase, rel) : `<div class="row story__img story__img--full">${figure(p.cover, rel)}</div>`}
+  ${p.showcase ? showcase(p.showcase, rel) : `<div class="row story__img story__img--${p.coverSize || 'full'}">${figure(p.cover, rel)}</div>`}
+  ${p.process ? process(p.process) : ''}
   ${p.story.map((item) => story(item, rel)).join('\n  ')}
   ${next && next !== p ? `<a class="row next" href="${rel}work/${next.slug}/index.html">
     <span class="small mute">Next project</span>
     <span class="display next__title">${esc(next.title)}</span>
   </a>` : ''}
 </article>`;
+}
+
+// How the idea came together: four numbered steps (insight, research, concept, development).
+function process(steps) {
+  return `<section class="row process" aria-label="How it came together">
+    <p class="small mute process__label">How it came together</p>
+    <ol class="process__steps">
+      ${steps.map(([k, v], i) => `<li class="process__step"><span class="small mute">${pad(i + 1)}</span><h2 class="process__title">${esc(k)}</h2><p class="small process__text">${t(v)}</p></li>`).join('\n      ')}
+    </ol>
+  </section>`;
 }
 
 // The CV page: white cards on a soft background, section titles in the accent colour.
@@ -626,7 +640,7 @@ function projectsPage(site, projects) {
 <section class="xp">
   <div class="row xp__head">
     <h1 class="page__title">Projects</h1>
-    <p class="xp__intro small mute">Things to see, hold and choose.</p>
+    <p class="xp__intro small mute">Campaign thinking, product thinking and social content: what I made, and how I got there.</p>
   </div>
   <div class="row filters" role="group" aria-label="Filter by area" data-filters>
     <button type="button" class="filter is-on" data-filter="all">All</button>
@@ -642,8 +656,7 @@ const FILTER_JS = `(function () {
   var bar = document.querySelector('[data-filters]');
   var cards = [].slice.call(document.querySelectorAll('.pcard'));
   var sizes = ${JSON.stringify(CARD_SIZES)};
-  bar.addEventListener('click', function (e) {
-    var b = e.target.closest('.filter'); if (!b) return;
+  function apply(b) {
     var f = b.getAttribute('data-filter');
     bar.querySelectorAll('.filter').forEach(function (x) { x.classList.toggle('is-on', x === b); });
     var n = 0;
@@ -652,7 +665,14 @@ const FILTER_JS = `(function () {
       c.hidden = !show;
       if (show) { c.classList.remove('pcard--wide', 'pcard--narrow'); c.classList.add('pcard--' + sizes[n++ % 4]); }
     });
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('.filter'); if (!b) return;
+    apply(b);
+    history.replaceState(null, '', b.getAttribute('data-filter') === 'all' ? location.pathname : '#' + b.getAttribute('data-filter'));
   });
+  var start = location.hash && bar.querySelector('[data-filter="' + location.hash.slice(1) + '"]');
+  if (start) apply(start);
 })();`;
 
 function experiencePage(site, projects) {
@@ -690,7 +710,7 @@ async function build() {
   };
 
   await write('index.html', layout({ site, rel: '', title: `${site.name} · ${site.role}`, description: site.hero.statement, body: home(site, projects) }));
-  await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Selected product, packaging and print projects.', page: 'projects', body: projectsPage(site, projects) }));
+  await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Campaign thinking, product thinking and social content projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
   await write('contact/index.html', layout({ site, rel: '../', title: `Contact · ${site.name}`, description: "Let's talk.", page: 'contact', body: contactPage(site) }));
   await write('experience/index.html', layout({ site, rel: '../', title: `Experience · ${site.name}`, description: 'How I got here, and the projects I made along the way.', page: 'experience', body: experiencePage(site, projects) }));
   await write('about/index.html', layout({ site, rel: '../', title: `About · ${site.name}`, description: site.about.tagline, page: 'about', body: cvPage(site) }));

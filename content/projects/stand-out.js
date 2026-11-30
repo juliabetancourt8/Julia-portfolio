@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['communications'],
+  categories: ['product', 'campaign'],
   line: 'A display that gives the range its own place in the store.',
   notice: null,
   approval: 'Confirm with Natulim that this can be shown. If only the concept can be shown, label it as a proposal.',
@@ -15,6 +15,13 @@ export default {
     ['Stage', '[[produced / in development / concept]]'],
   ],
   cover: { src: null, alt: 'The point-of-sale display loaded with products', note: 'The display, loaded, in store or as a render' },
+  // How the idea came together: shown as four numbered steps on the project page.
+  process: [
+    ['Insight', '[[Why the range needed its own place in the store]]'],
+    ['Research', '[[Where it would stand, what was around it]]'],
+    ['Concept', 'A display that gives the range its own place in the store.'],
+    ['Development', '[[Structure, graphics and your part]]'],
+  ],
   story: [
     { image: { src: null, alt: '', ratio: '4/5', note: 'The display, front view' }, caption: '[[Front view.]]', size: 'inset' },
     { text: '[[One or two sentences: where it stands and what it needed to do.]]' },

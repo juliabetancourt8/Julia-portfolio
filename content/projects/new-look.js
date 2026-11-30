@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['packaging', 'branding', 'sustainability'],
+  categories: ['product'],
   line: 'Updating how a range of household products looks and feels on the shelf.',
   notice: null,
   approval: 'Only include if Natulim agrees to show a before and after. Confirm the materials before keeping this in Sustainability.',
@@ -16,6 +16,13 @@ export default {
     ['Stage', '[[on shelf / in development]]'],
   ],
   cover: { src: null, alt: 'Redesigned packaging range', note: 'The redesigned range lined up, front view' },
+  // How the idea came together: shown as four numbered steps on the project page.
+  process: [
+    ['Insight', '[[What was not working in the old packaging]]'],
+    ['Research', '[[Category and competitor review: what the shelf looked like]]'],
+    ['Concept', '[[The idea behind the new look in one sentence]]'],
+    ['Development', '[[Materials, claims, finishes and your part]]'],
+  ],
   story: [
     {
       pair: [

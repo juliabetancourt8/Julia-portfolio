@@ -2,12 +2,12 @@ export default {
   slug: 'paper-weight',
   order: 6,
   title: 'Paper Weight',
-  what: 'Printed communication',
+  what: 'Product communication',
   context: 'Fedrigoni Self-Adhesives',
   kind: 'Professional',
   year: '[[years]]',
-  categories: ['communications'],
-  line: 'Flyers where the paper and the finish are part of the message.',
+  categories: ['campaign'],
+  line: 'Showing what a self-adhesive paper can do, with the paper and the finish as part of the message.',
   notice: null,
   approval: 'Confirm which pieces are originals. Anything recreated must say "Reconstructed" in its caption.',
   facts: [
@@ -16,6 +16,13 @@ export default {
   ],
   // TEST IMAGE ONLY: generated paper swatches to try the colour-on-hover effect. Replace with real photos.
   cover: { src: 'images/sample/paper-swatches.jpg', sample: true, alt: 'Sample image: coloured paper sheets (test, not real work)', note: 'Printed pieces in raking light, texture visible' },
+  // How the idea came together: shown as four numbered steps on the project page.
+  process: [
+    ['Insight', '[[What clients did not see in a technical product sheet]]'],
+    ['Research', '[[Papers, textures and finishes you chose to show, and why]]'],
+    ['Concept', '[[The idea behind the pieces: let the material speak for itself?]]'],
+    ['Development', 'Product sheets, newsletters and trade fair pieces, from layout to production [[confirm which pieces are shown]].'],
+  ],
   story: [
     {
       pair: [

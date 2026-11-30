@@ -8,14 +8,14 @@ export default {
 
   name: 'Júlia Betancourt',
   initials: 'JB',
-  role: 'Product designer',
-  descriptor: 'Product · Packaging · Visual communication',
+  role: 'Product & Brand Development',
+  descriptor: 'Campaign thinking · Product thinking · Social content',
   location: 'Barcelona',
 
   // Opening screen. The two lines of the big headline.
   hero: {
     lines: ['Júlia', 'Betancourt'],
-    statement: 'I move between product, packaging and print, turning ideas into things people can see, hold and choose.',
+    statement: 'I connect brand and product: from the research and the idea to the pack on the shelf and the message that goes with it.',
   },
 
   about: {
@@ -27,21 +27,25 @@ export default {
     ],
   },
 
-  // Numbered list under the about text. Each line comes from what Júlia already wrote.
+  // The three ways of thinking the work is organised by (numbered list on home,
+  // filters on the Projects page, labels next to each project).
+  // Every line is backed by real experience (see the CV): Moodka (brand and competitor
+  // analysis for campaigns), Natulim (key messages, claims, content, POS, packaging),
+  // Fedrigoni (product communication, newsletters, content), Totparquet (website).
+  servicesTitle: ['From the idea', 'to the shelf', 'and the screen'], // middle part in grey
+  servicesNote: 'Research first, then the idea, then the thing. Each project shows how it got there.',
   services: [
-    { title: 'Product & packaging', text: 'The box, the display, the finish, the object.' },
-    { title: 'Visual communication & print', text: 'Paper, texture and finish, and how much they change a printed piece.' },
-    { title: 'Concepts, renders & colour', text: 'Form, colour and material as one decision.' },
+    { tag: 'campaign', title: 'Campaign thinking', text: 'Insights, concepts and key messages. Looking at the brand and its competitors before deciding what to say and how.' },
+    { tag: 'product', title: 'Product thinking', text: 'Product, packaging and brand experience: the object, the material, the claim and the moment someone picks it up.' },
+    { tag: 'social', title: 'Social content', text: 'Content and visual communication for brand channels, so the product says the same thing on screen as on the shelf.' },
   ],
 
-  // Shown as small labels next to each project.
+  // Shown as small labels next to each project and as filters on the Projects page.
+  // Only categories with at least one project show as a filter.
   categories: [
-    { tag: 'packaging', label: 'Packaging' },
-    { tag: 'sustainability', label: 'Sustainability' },
-    { tag: 'communications', label: 'Communications' },
-    { tag: 'branding', label: 'Branding' },
-    { tag: 'sensory', label: 'Sensory' },
-    { tag: 'product', label: 'Product' },
+    { tag: 'campaign', label: 'Campaign thinking' },
+    { tag: 'product', label: 'Product thinking' },
+    { tag: 'social', label: 'Social content' },
   ],
 
   // Drawn as the hand-drawn line under About me, oldest first.
@@ -62,16 +66,16 @@ export default {
       ],
     },
     {
-      when: 'Dec 2023–Apr 2024',
+      when: 'Feb–Jul 2023',
       place: 'Moodka Studio',
       role: 'Design intern · Sant Cugat',
-      learned: 'Rebranding a brand: visual proposals and content, plus brand and competitor analysis.',
+      learned: 'Rebranding a brand, and where I learned to start with research: brand and competitor analysis before any campaign idea.',
       tag: 'rebranding',
     },
     {
       when: 'Dec 2023–Apr 2024',
       place: 'Totparquet.cat',
-      role: 'Store team · Barcelona',
+      role: 'Materials advisor, intern · Barcelona',
       learned: 'Advising customers on materials and types of parquet for each problem, and looking after the look of the website.',
       tag: 'wood & materials',
     },
@@ -86,8 +90,8 @@ export default {
     {
       when: 'May 2024–Oct 2025',
       place: 'Fedrigoni Self-Adhesives',
-      role: 'Marketing trade & sales support · Girona',
-      learned: 'Coordinating a small team and working with papers, textures and the world of adhesives.',
+      role: 'Marketing & communication · Girona',
+      learned: 'Telling a technical product in a creative way: product content, newsletters and trade fair materials about papers, textures and adhesives.',
       tag: 'paper, texture & adhesive',
       projects: ['paper-weight'],
     },
@@ -95,7 +99,7 @@ export default {
       when: 'Oct 2025–now',
       place: 'Natulim',
       role: 'Product team',
-      learned: 'Turning commercial briefs into packaging and in-store pieces, developed with suppliers.',
+      learned: 'From the brief to the shelf: product development, packaging, claims and in-store communication.',
       note: 'here now',
       images: [
         { src: 'images/path/natulim-starter-kit.webp', alt: 'Natulim kēr starter kit: refillable dispenser and Sunrise shampoo can in a cardboard pack', caption: 'Starter kit for retail.', width: 600, height: 737 },
@@ -110,40 +114,45 @@ export default {
   // From Júlia's CV (Spanish PDF, translated) plus her later corrections:
   // Fedrigoni ended Oct 2025, Natulim since Oct 2025, Moodka = design intern, Totparquet = store.
   cv: {
+    // Mirrors the Spanish CV (cv-es-f, Nov 2026), translated.
     experience: [
-      { when: 'Oct 2025–now', place: 'Natulim', role: 'Product team',
-        points: ['Turning commercial briefs into packaging and in-store pieces, developed with suppliers.'] },
-      { when: 'May 2024–Oct 2025', place: 'Fedrigoni Self-Adhesives', role: 'Marketing trade & sales support · Girona',
+      { when: 'Oct 2025–now', place: 'Natulim', role: 'Product team · Barcelona',
         points: [
-          'Sales presentations and sales arguments, designed and laid out.',
-          'Newsletters, product sheets and promotional material for international trade fairs.',
-          'Coordinating a small team and working with suppliers on printed materials.',
-          'Support on internal training about CRM and sales documentation.',
+          'Product and packaging development, from concept to implementation.',
+          'Product communication: key messages, differentiating attributes and consumer benefits.',
+          'Commercial and communication claims for packaging and brand materials.',
+          'Product content and messages aligned with the brand’s positioning and identity.',
+          'Point-of-sale communication: displays, stoppers, flyers and other in-store pieces.',
+          'Creative briefs, working with design, sales and suppliers to bring projects to life.',
+          'Packaging follow-up: materials, formats, finishes and production needs.',
         ] },
-      { when: 'Dec 2023–Apr 2024', place: 'Moodka Studio', role: 'Design intern · Sant Cugat',
+      { when: 'May 2024–Oct 2025', place: 'Fedrigoni Self-Adhesives', role: 'Marketing & communication · Girona',
         points: [
-          'Visual proposals and content for clients in different sectors.',
-          'Brand and competitor analysis for communication campaigns.',
-          'Branding strategy and actions.',
+          'Product communication for the self-adhesive range: product sheets, newsletters and content on its uses and creative possibilities.',
+          'Product messages and visual content for the sales team, adapted to each client.',
+          'Promotional materials for international trade fairs, from layout to production.',
+          'Coordinating a small team and suppliers for printed materials.',
         ] },
-      { when: 'Dec 2023–Apr 2024', place: 'Totparquet.cat', role: 'Store team · Barcelona',
+      { when: 'Dec 2023–Apr 2024', place: 'Totparquet.cat', role: 'Materials advisor, intern · Barcelona',
+        points: ['Advising customers on materials and types of parquet for each problem, and looking after the look of the website.'] },
+      { when: 'Feb–Jul 2023', place: 'Moodka Studio', role: 'Design intern · Sant Cugat',
         points: [
-          'Advising customers on materials and types of parquet for each problem.',
-          'Looking after the website and social media.',
+          'Rebranding of a brand, plus visual and content proposals for clients in different sectors.',
+          'Brand and competitor analysis for communication campaigns, and support on branding actions.',
         ] },
     ],
     education: [
-      { when: 'Sep 2020–Jun 2024', place: 'Degree in Product Design', role: 'ESDAP La Llotja · Barcelona' },
+      { when: '2020–2024', place: 'Degree in Product Design', role: 'ESDAP La Llotja · Barcelona' },
       { when: '2018–2019', place: 'Seminar in Communication', role: 'University of Girona' },
-      { when: '2016–2018', place: 'Baccalaureate in Humanities', role: 'La Salle' },
+      { when: '2016–2018', place: 'Baccalaureate in Humanities', role: 'La Salle Girona' },
     ],
     languages: [['Spanish', 'Native'], ['Catalan', 'Native'], ['English', 'B2']],
     // Grouped for the CV page cards.
     skills: [
-      { title: 'Graphic & image', text: 'Adobe Creative Suite: Photoshop, Illustrator, InDesign, After Effects.' },
-      { title: '3D & CAD', text: 'SolidWorks, AutoCAD.' },
-      { title: 'UI & prototyping', text: 'Figma, Sketch, Adobe XD.' },
-      { title: 'Office & organisation', text: 'Microsoft Office, Google Workspace, Notion, CRM.' },
+      { title: 'Design', text: 'Adobe Creative Suite (Photoshop, Illustrator, InDesign, After Effects), Figma.' },
+      { title: 'Render & 3D', text: 'SolidWorks, KeyShot, AutoCAD.' },
+      { title: 'AI', text: 'Claude, ChatGPT, Midjourney, Adobe Firefly, for research, ideation and visualisation.' },
+      { title: 'Organisation', text: 'Microsoft Office, Google Workspace, Notion, CRM.' },
     ],
   },
 
@@ -151,6 +160,6 @@ export default {
     title: "Let's talk.",
     email: 'juliabetancourt8@gmail.com',
     linkedin: 'https://www.linkedin.com/in/julia-betancourt8',
-    cv: 'files/julia-betancourt-cv.pdf', // made from the About page (print to PDF); replace to update
+    cv: 'files/julia-betancourt-cv.pdf', // the public CV (no phone): /mnt/project-files/cv/julia-betancourt-cv-es-f-web.pdf
   },
 };
