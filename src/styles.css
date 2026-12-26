@@ -974,3 +974,6 @@ html.is-loading body { overflow: hidden; }
 .tband { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .tband ul { margin-top: 12px; display: grid; gap: 4px; font-size: 14px; }
 @media (max-width: 760px) { .tband { grid-template-columns: 1fr 1fr; row-gap: 28px; } }
+
+/* The portrait uses the same edit and colour as the CV photo: shown in colour, no grey filter. */
+.ab__photo, .about__photo { filter: none; }
