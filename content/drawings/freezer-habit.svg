@@ -1,0 +1,66 @@
+<svg class="drawing" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dw-fh-t">
+  <title id="dw-fh-t">Line drawings of the push-up pack: front view, side view, and the square lid from above</title>
+  <defs>
+    <pattern id="dw-fh-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="dw-h"/></pattern>
+  </defs>
+
+  <g class="dw-c">
+    <path d="M240 40V540"/><path d="M620 40V540"/>
+    <path d="M980 60V420"/><path d="M800 240H1160"/>
+    <path d="M40 86H760"/><path d="M40 430H760"/>
+  </g>
+
+  <path class="dw-f" d="M95 86H385L370 200H110Z" fill="url(#dw-fh-h)"/>
+  <rect class="dw-f" x="830" y="90" width="300" height="300" rx="18" fill="url(#dw-fh-h)" opacity=".5"/>
+
+  <!-- A: front -->
+  <g class="dw-l">
+    <rect pathLength="1" x="68" y="70" width="344" height="16" rx="4"/>
+    <path pathLength="1" d="M95 86L165 430H315L385 86"/>
+    <path pathLength="1" d="M110 200H370"/>
+    <path pathLength="1" d="M165 430Q240 446 315 430"/>
+    <path pathLength="1" d="M150 440H330V470Q330 482 318 482H162Q150 482 150 470Z"/>
+  </g>
+
+  <!-- B: side -->
+  <g class="dw-l">
+    <rect pathLength="1" x="448" y="70" width="344" height="16" rx="4"/>
+    <path pathLength="1" d="M475 86L604 430H636L765 86"/>
+    <path pathLength="1" d="M613 440H627V482H613Z"/>
+  </g>
+
+  <!-- C: lid from above -->
+  <g class="dw-l">
+    <rect pathLength="1" x="830" y="90" width="300" height="300" rx="18"/>
+    <rect pathLength="1" x="850" y="110" width="260" height="260" rx="44" stroke-dasharray="8 7"/>
+  </g>
+
+  <!-- push arrow -->
+  <g class="dw-l">
+    <path pathLength="1" d="M240 560V500M228 514L240 500L252 514"/>
+  </g>
+
+  <g class="dw-k">
+    <path d="M380 70L410 34H500"/><circle cx="380" cy="72" r="2.5"/>
+    <path d="M108 150H50L30 130H0"/><circle cx="108" cy="150" r="2.5"/>
+    <path d="M345 300H420L440 320H500"/><circle cx="345" cy="300" r="2.5"/>
+    <path d="M330 470H400L420 500H480"/><circle cx="330" cy="470" r="2.5"/>
+    <path d="M686 300H760L780 280H800"/><circle cx="686" cy="300" r="2.5"/>
+    <path d="M1100 370L1070 446H940"/><circle cx="1100" cy="370" r="2.5"/>
+  </g>
+
+  <g class="dw-t">
+    <text x="416" y="28">[01] SQUARE LID</text>
+    <text x="0" y="124">[02] DRIP BAND</text>
+    <text x="446" y="314">[03] TAPER</text>
+    <text x="426" y="494">[04] FLAT SEAL</text>
+    <text x="256" y="548">[05] PUSH UP</text>
+    <text x="700" y="272">[06] SIDE TAPER</text>
+    <text x="944" y="438">[07] BODY BELOW LID</text>
+  </g>
+  <g class="dw-t dw-t--view">
+    <text x="60" y="592">A · PACK / FRONT</text>
+    <text x="448" y="592">B · PACK / SIDE</text>
+    <text x="830" y="592">C · LID / FROM ABOVE</text>
+  </g>
+</svg>
