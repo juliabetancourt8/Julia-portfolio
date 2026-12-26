@@ -372,7 +372,7 @@ const SCRAMBLE_JS = `(function () {
 // Mouse and trackpad only.
 const VIEW_JS = `(function () {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var targets = '.table__row:not(.table__row--head), .tl__more, .tl__projects a, .tl__projects .is-soon, a.next, .pcard';
+  var targets = '.table__row:not(.table__row--head), .tl__more, .tl__projects a, .tl__projects .is-soon, a.next, .pcard, .hcard';
   var dot = document.createElement('div');
   dot.className = 'view-cursor';
   dot.textContent = 'See more';
@@ -464,7 +464,8 @@ function home(site, projects) {
   const rel = '';
   const [l1, l2] = site.hero.lines;
   const { contact } = site;
-  const contactLinks = contactButtons(contact, '');
+  // Only projects with a real picture (no samples) go on the home page.
+  const shown = projects.filter((p) => homePic(p));
 
   return `
 <section class="hero" aria-label="Intro">
@@ -485,25 +486,33 @@ function home(site, projects) {
   </div>
 </section>
 
-<section class="section about" id="about">
-  <div class="row about__top">
-    <div class="about__head">
-      ${site.about.photo ? `<img class="about__photo" src="${esc(site.about.photo.src)}" alt="${plain(site.about.photo.alt)}" width="800" height="800">` : ''}
-      <h2 class="about__title">About me</h2>
-    </div>
-    <div class="about__intro">
-      <p class="about__hello">${t(site.about.hello)}</p>
-      <p class="about__tagline">${t(site.about.tagline)}</p>
-      ${site.about.paragraphs.length > 1 ? `<div class="about__more">
-        ${site.about.paragraphs.slice(0, -1).map((p) => `<p>${t(p)}</p>`).join('\n        ')}
-      </div>` : ''}
-      <p class="about__aside">${t(site.about.paragraphs.at(-1))}<svg class="about__arrow" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><path d="M8,4 C24,14 30,32 22,54 M22,54 L15,46 M22,54 L30,48"/></svg></p>
-    </div>
+<section class="section work" id="work">
+  <div class="row work__head">
+    <p class="section__label">Selected work</p>
+    <p class="work__count">(${pad(shown.length)})</p>
   </div>
-  ${timeline(site.path, site.pathEnd, projects, '', 'How I got here')}
-</section>
+  <div class="hgrid">
+    ${shown.map((p, i) => homeCard(site, p, i)).join('\n    ')}
+  </div>
+  <div class="row work__foot">
+    <p class="scroll-cue work__all"><a href="projects/index.html" data-scramble>[All projects]</a></p>
+  </div>
+</section>`;
+}
 
-<section class="section" id="services">
+const homePic = (p) => p.card || (p.cover && p.cover.src && !p.cover.sample ? p.cover : null);
+function homeCard(site, p, i) {
+  const pic = homePic(p);
+  const year = /\[\[/.test(p.year || '') ? '' : p.year;
+  const tag = live(p) ? 'a' : 'div';
+  return `<${tag} class="hcard hcard--${i % 3}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="work/${p.slug}/index.html"` : ''}>
+      <span class="hcard__media${pic.cutout ? ' hcard__media--cutout' : ''}"><img src="${esc(pic.src)}" alt="${plain(p.cover && p.cover.alt)}" loading="lazy"></span>
+      <span class="hcard__meta"><span class="hcard__num">${pad(i + 1)}</span><span class="hcard__title">${esc(p.title)}</span><span class="hcard__tags">${esc(tags(site, p))}${year ? ` · ${esc(year)}` : ''}</span></span>
+    </${tag}>`;
+}
+
+function lenses(site, projects, rel) {
+  return `<section class="section" id="services">
   <div class="row services__head">
     <h2 class="display">${esc(site.servicesTitle[0])} <span class="mute">${esc(site.servicesTitle[1])}</span> ${esc(site.servicesTitle[2])}</h2>
     ${site.servicesNote ? `<p class="small services__note">${t(site.servicesNote)}</p>` : ''}
@@ -517,27 +526,10 @@ function home(site, projects) {
       <h3 class="service__title">${t(s.title)}</h3>
       <p class="small service__text">${t(s.text)}</p>
       <span class="small service__link"${count ? '' : ' aria-hidden="true"'}>${count ? 'See projects <span aria-hidden="true">→</span>' : '&nbsp;'}</span>`;
-        return `<li class="service">${count ? `<a class="service__in" href="projects/index.html#${s.tag}">${inner}</a>` : `<div class="service__in">${inner}</div>`}</li>`;
+        return `<li class="service">${count ? `<a class="service__in" href="${rel}projects/index.html#${s.tag}">${inner}</a>` : `<div class="service__in">${inner}</div>`}</li>`;
       })
       .join('\n    ')}
   </ol>
-</section>
-
-<section class="section" id="work">
-  <div class="row section__head">
-    <p class="small section__label">Selected work</p>
-    <h2 class="display">Ideas, <span class="mute">and how they</span> became things</h2>
-  </div>
-  ${workList(site, projects, '')}
-</section>
-
-<section class="section contact" id="contact">
-  <div class="row">
-    <h2 class="display contact__title">${t(contact.title).replace(/\.$/, '<span class="accent">.</span>')}</h2>
-    <div class="contact__side">
-      <ul class="contact__links">${contactLinks.map((l) => `<li>${l}</li>`).join('')}</ul>
-    </div>
-  </div>
 </section>`;
 }
 
@@ -665,7 +657,7 @@ function process(steps) {
 }
 
 // The CV page: white cards on a soft background, section titles in the accent colour.
-function cvPage(site) {
+function cvPage(site, projects) {
   const { cv, contact } = site;
   const job = (e) => `<li class="card cv__job">
         <div class="cv__top"><h3 class="cv__place">${t(e.place)}</h3><span class="cv__when">${t(e.when)}</span></div>
@@ -676,11 +668,20 @@ function cvPage(site) {
     <h2 class="cv__heading">${title}</h2>
     ${inner}
   </section>`;
+  const ab = site.about;
   return `
-<article class="cv">
-  <div class="cv__head">
-    <h1 class="cv__title">About me</h1>
+<section class="row ab">
+  ${ab.photo ? `<img class="ab__photo" src="../${esc(ab.photo.src)}" alt="${plain(ab.photo.alt)}" width="800" height="800">` : ''}
+  <div class="ab__block">
+    <h1 class="ab__title">About me</h1>
+    <p class="ab__hello">${t(ab.hello)}<br>${t(ab.tagline)}</p>
+    ${ab.paragraphs.length > 1 ? ab.paragraphs.slice(0, -1).map((p) => `<p class="ab__text">${t(p)}</p>`).join('') : ''}
+    <p class="ab__aside">${t(ab.paragraphs.at(-1))}</p>
   </div>
+</section>
+${lenses(site, projects, '../')}
+<article class="cv">
+  <div class="row work__head cv__label"><p class="section__label">CV</p></div>
   ${section('Experience', `<ol class="cv__grid cv__grid--2">${cv.experience.map(job).join('')}</ol>`)}
   ${section('Education', `<ol class="cv__grid cv__grid--3">${cv.education.map(job).join('')}</ol>`)}
   ${section('Tools', `<ul class="cv__grid cv__grid--4">${cv.skills
@@ -839,7 +840,7 @@ async function build() {
   await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Campaign thinking, product thinking and social content projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
   await write('contact/index.html', layout({ site, rel: '../', title: `Contact · ${site.name}`, description: "Let's talk.", page: 'contact', body: contactPage(site) }));
   await write('experience/index.html', layout({ site, rel: '../', title: `Experience · ${site.name}`, description: 'How I got here, and the projects I made along the way.', page: 'experience', body: experiencePage(site, projects) }));
-  await write('about/index.html', layout({ site, rel: '../', title: `About · ${site.name}`, description: site.about.tagline, page: 'about', body: cvPage(site) }));
+  await write('about/index.html', layout({ site, rel: '../', title: `About · ${site.name}`, description: site.about.tagline, page: 'about', body: cvPage(site, projects) }));
   const pages = projects.filter(live);
   for (const [i, p] of projects.entries()) {
     if (!live(p)) continue;
