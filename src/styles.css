@@ -845,3 +845,5 @@ html.is-loading body { overflow: hidden; }
 .hero__role, .ab__hello { color: var(--pen); }
 .work__head .section__label { font-size: var(--t-small); }
 @media (max-width: 760px) { .hero { min-height: 72svh; } }
+.ab__arrow { margin: 10px 0 0 40px; }
+.ab__path .tl__label { font-family: var(--mono); }

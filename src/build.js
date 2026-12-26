@@ -676,8 +676,11 @@ function cvPage(site, projects) {
     <h1 class="ab__title">About me</h1>
     <p class="ab__hello">${t(ab.hello)}<br>${t(ab.tagline)}</p>
     ${ab.paragraphs.length > 1 ? ab.paragraphs.slice(0, -1).map((p) => `<p class="ab__text">${t(p)}</p>`).join('') : ''}
-    <p class="ab__aside">${t(ab.paragraphs.at(-1))}</p>
+    <p class="ab__aside">${t(ab.paragraphs.at(-1))}<svg class="about__arrow ab__arrow" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><path d="M8,4 C24,14 30,32 22,54 M22,54 L15,46 M22,54 L30,48"/></svg></p>
   </div>
+</section>
+<section class="ab__path">
+  ${timeline(site.path, site.pathEnd, projects, '../', 'How I got here')}
 </section>
 ${lenses(site, projects, '../')}
 <article class="cv">
