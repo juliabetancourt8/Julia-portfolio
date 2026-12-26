@@ -76,6 +76,9 @@ function layout({ site, rel, title, description, body, page }) {
 <meta name="description" content="${plain(description)}">
 <link rel="preload" href="${rel}fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}assets/site.css">
+<link rel="icon" href="${rel}favicon.ico" sizes="32x32">
+<link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${rel}apple-touch-icon.png">
 </head>
 <body${draft ? ' class="is-draft"' : ''}>
 <div class="page">
