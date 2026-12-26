@@ -266,8 +266,15 @@ function timeline(path, endNote, projects, rel, label = '') {
 // on the blue, with the name typed underneath, then the screen lifts (fades with
 // reduced motion). Injected right after <body> so nothing flashes.
 const LOADER_JS = `(function () {
-  // Plays whenever someone arrives from outside the site; moving between pages does not replay it.
-  try { if (document.referrer && new URL(document.referrer).host === location.host && location.host) return; } catch (e) {}
+  // Plays every time the site is opened or reloaded. Clicking a link inside the
+  // site leaves a one-time mark, so moving between pages does not replay it.
+  try { if (sessionStorage.getItem('jb-inside')) { sessionStorage.removeItem('jb-inside'); return; } } catch (e) {}
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && a.host === location.host && !a.hasAttribute('download') && a.target !== '_blank' && a.pathname !== location.pathname) {
+      try { sessionStorage.setItem('jb-inside', '1'); } catch (err) {}
+    }
+  });
   var root = document.documentElement;
   root.classList.add('is-loading');
   var el = document.createElement('div');
