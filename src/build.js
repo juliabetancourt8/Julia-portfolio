@@ -5,6 +5,7 @@
 
 import { readdir, rm, mkdir, writeFile, readFile, cp } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,6 +98,7 @@ ${body.includes('data-slider') ? `<script>${SLIDER_JS}</script>` : ''}
 ${body.includes('data-tl') ? `<script>${LINE_JS}</script>` : ''}
 ${body.includes('data-ruler') ? `<script>${RULER_JS}</script>` : ''}
 ${body.includes('data-show') ? `<script>${SHOW_JS}</script>` : ''}
+${body.includes('data-drawing') ? `<script>${DRAW_JS}</script>` : ''}
 ${body.includes('data-preview') ? `<script>${PREVIEW_JS}</script>` : ''}
 ${body.includes('data-filters') ? `<script>${FILTER_JS}</script>` : ''}
 <script>${VIEW_JS}</script>
@@ -644,6 +646,10 @@ function story(item, rel) {
     ${item.scatter.map((pc, i) => `<img class="scatter__piece" src="${rel}${esc(pc.src)}" alt="${plain(pc.alt)}" loading="lazy" style="--x:${pc.x}%;--y:${pc.y}%;--w:${pc.w}%;--r:${pc.r}deg;--d:${i * -2.3}s">`).join('\n    ')}
     ${item.caption ? `<p class="small mute scatter__caption">${t(item.caption)}</p>` : ''}
   </div>`;
+  if (item.drawing) {
+    const svg = readFileSync(join(root, 'content', 'drawings', `${item.drawing}.svg`), 'utf8');
+    return `<div class="row story__drawing"><figure class="drawing-figure" data-drawing>${svg}${item.caption ? `<figcaption>${t(item.caption)}</figcaption>` : ''}</figure></div>`;
+  }
   if (item.text) return `<div class="row story__text"><p>${t(item.text)}</p></div>`;
   if (item.pair) return `<div class="row story__pair">${item.pair.map((img) => figure(img, rel, { caption: img.caption })).join('')}</div>`;
   return `<div class="row story__img story__img--${item.size || 'wide'}">${figure(item.image, rel, { caption: item.caption })}</div>`;
@@ -678,6 +684,19 @@ function cycle(sc, rel) {
 const TOP_JS = `(function () {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) { scrollTo(0, 0); addEventListener('load', function () { scrollTo(0, 0); }); }
+})();`;
+
+// Line drawings trace themselves the first time they come into view.
+const DRAW_JS = `(function () {
+  var figs = document.querySelectorAll('[data-drawing]');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    figs.forEach(function (f) { f.classList.add('is-drawn'); }); return;
+  }
+  document.documentElement.classList.add('can-draw');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  figs.forEach(function (f) { io.observe(f); });
 })();`;
 
 // Project list: hovering a row floats that project's picture next to the pointer.

@@ -47,6 +47,8 @@ export default {
   ],
   story: [
     { image: { src: 'images/family-likeness/spoons.webp', alt: 'The spoon in seven colourways: black, cream, pastel blue, green, pink, red and white', ratio: '1389/558', cutout: true }, caption: 'The spoon in all seven colourways.', size: 'full' },
+    // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
+    { drawing: 'family-likeness', caption: 'Cup, saucer and spoon, drawn from the renders. Reconstructed.' },
     { text: '[[One or two sentences: what the three pieces share that makes them a family.]]' },
     // Loose pieces floating over the grid, as if the set had been dropped.
     {

@@ -977,3 +977,24 @@ html.is-loading body { overflow: hidden; }
 
 /* The portrait uses the same edit and colour as the CV photo: shown in colour, no grey filter. */
 .ab__photo, .about__photo { filter: none; }
+
+/* ---------- line drawings over the grid (content/drawings/*.svg) ---------- */
+
+.story__drawing > * { grid-column: 1 / -1; }
+.drawing-figure { margin: 0; }
+.drawing { display: block; width: 100%; height: auto; overflow: visible; }
+.drawing .dw-l { fill: none; stroke: var(--pen); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.drawing .dw-c { fill: none; stroke: var(--pen); stroke-width: 1; stroke-dasharray: 6 5; opacity: 0.35; vector-effect: non-scaling-stroke; }
+.drawing .dw-k path { fill: none; stroke: var(--ink); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.drawing .dw-k circle { fill: var(--ink); }
+.drawing .dw-h { stroke: var(--pen); stroke-width: 1.2; opacity: 0.55; }
+.drawing .dw-t { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; fill: var(--ink); }
+.drawing .dw-t--view { fill: var(--mute); }
+.drawing-figure figcaption { font-size: var(--t-small); padding-top: 8px; color: var(--mute); }
+.can-draw .drawing .dw-l > * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1); }
+.can-draw .drawing .dw-c, .can-draw .drawing .dw-f, .can-draw .drawing .dw-k, .can-draw .drawing .dw-t { opacity: 0; transition: opacity .8s ease; }
+.can-draw .is-drawn .drawing .dw-l > * { stroke-dashoffset: 0; }
+.can-draw .is-drawn .drawing .dw-c { opacity: 0.35; }
+.can-draw .is-drawn .drawing .dw-f { opacity: 1; transition-delay: 1.2s; }
+.can-draw .is-drawn .drawing .dw-k, .can-draw .is-drawn .drawing .dw-t { opacity: 1; transition-delay: 1.6s; }
+@media (max-width: 760px) { .drawing-figure { overflow-x: auto; } .drawing { min-width: 820px; } }

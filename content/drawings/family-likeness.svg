@@ -1,0 +1,88 @@
+<svg class="drawing" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dw-fl-t">
+  <title id="dw-fl-t">Line drawings of the set: the cup from the front, the saucer from above with the spoon in its slot, and the spoon from above and from the side</title>
+  <defs>
+    <pattern id="dw-fl-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="dw-h"/></pattern>
+  </defs>
+
+  <!-- construction -->
+  <g class="dw-c">
+    <path d="M240 96V492"/><path d="M0 440H476"/>
+    <path d="M700 64V452"/><path d="M520 260H880"/>
+    <path d="M900 200H1196"/><path d="M900 326H1196"/>
+    <circle cx="700" cy="260" r="88"/>
+  </g>
+
+  <!-- fills -->
+  <path class="dw-f" d="M110 150V330Q240 352 370 330V150Q240 170 110 150Z" fill="url(#dw-fl-h)"/>
+  <rect class="dw-f" x="745" y="366" width="65" height="8" rx="4" fill="url(#dw-fl-h)"/>
+  <rect class="dw-f" x="1110" y="196" width="70" height="8" rx="4" fill="url(#dw-fl-h)"/>
+  <rect class="dw-f" x="1110" y="322" width="70" height="6" rx="3" fill="url(#dw-fl-h)"/>
+
+  <!-- A: cup, front -->
+  <g class="dw-l">
+    <ellipse pathLength="1" cx="240" cy="150" rx="130" ry="18"/>
+    <ellipse pathLength="1" cx="240" cy="151" rx="122" ry="14"/>
+    <path pathLength="1" d="M110 150V340M370 150V340"/>
+    <path pathLength="1" d="M110 330Q240 352 370 330"/>
+    <path pathLength="1" d="M110 340Q240 362 370 340"/>
+    <path pathLength="1" d="M111 340Q118 412 196 425H284Q362 412 369 340"/>
+    <path pathLength="1" d="M206 425V440M274 425V440"/>
+    <path pathLength="1" d="M370 170H435Q455 170 455 190V290Q455 310 435 310H370"/>
+    <path pathLength="1" d="M370 184H428Q441 184 441 197V283Q441 296 428 296H370"/>
+    <path pathLength="1" d="M30 440H450Q460 440 460 449Q460 458 450 458H30Q20 458 20 449Q20 440 30 440Z"/>
+  </g>
+
+  <!-- B: saucer, plan -->
+  <g class="dw-l">
+    <rect pathLength="1" x="540" y="100" width="320" height="320" rx="28"/>
+    <rect pathLength="1" x="549" y="109" width="302" height="302" rx="21"/>
+    <circle pathLength="1" cx="590" cy="150" r="30"/><circle pathLength="1" cx="810" cy="150" r="30"/>
+    <circle pathLength="1" cx="590" cy="370" r="30"/><circle pathLength="1" cx="810" cy="370" r="30"/>
+    <ellipse pathLength="1" cx="592" cy="370" rx="27" ry="22"/>
+    <circle pathLength="1" cx="588" cy="370" r="7"/>
+    <path pathLength="1" d="M619 366H806Q812 370 806 374H619M745 366V374"/>
+  </g>
+
+  <!-- C: spoon, top and side -->
+  <g class="dw-l">
+    <circle pathLength="1" cx="955" cy="200" r="32"/>
+    <circle pathLength="1" cx="955" cy="200" r="26"/>
+    <circle pathLength="1" cx="948" cy="200" r="9"/>
+    <path pathLength="1" d="M987 196H1176Q1184 200 1176 204H987M1110 196V204"/>
+    <path pathLength="1" d="M923 326Q955 356 987 326H923"/>
+    <path pathLength="1" d="M987 322H1176Q1182 325 1176 328H987M1110 322V328"/>
+  </g>
+
+  <!-- leaders -->
+  <g class="dw-k">
+    <path d="M300 136L330 60H420"/><circle cx="300" cy="136" r="2.5"/>
+    <path d="M110 240H60L40 210H0"/><circle cx="110" cy="240" r="2.5"/>
+    <path d="M430 170L452 108H530"/><circle cx="430" cy="170" r="2.5"/>
+    <path d="M130 395L80 395L60 375H0"/><circle cx="130" cy="395" r="2.5"/>
+    <path d="M330 458L350 500H440"/><circle cx="330" cy="458" r="2.5"/>
+    <path d="M832 136L880 70H960"/><circle cx="832" cy="136" r="2.5"/>
+    <path d="M780 374L820 470H900"/><circle cx="780" cy="374" r="2.5"/>
+    <path d="M948 191L930 120H980"/><circle cx="948" cy="191" r="2.5"/>
+    <path d="M1145 196L1150 140H1196"/><circle cx="1145" cy="196" r="2.5"/>
+    <path d="M1060 328L1070 390H1140"/><circle cx="1060" cy="328" r="2.5"/>
+  </g>
+
+  <!-- labels -->
+  <g class="dw-t">
+    <text x="336" y="54">[01] STEEL RIM</text>
+    <text x="0" y="204">[02] COLOUR BAND</text>
+    <text x="456" y="102">[03] HANDLE</text>
+    <text x="0" y="369">[04] STEEL BASE</text>
+    <text x="356" y="494">[05] SAUCER</text>
+    <text x="884" y="64">[06] ROUND SEATS</text>
+    <text x="824" y="464">[07] SPOON SLOT</text>
+    <text x="934" y="114">[08] HOLE</text>
+    <text x="1100" y="134" text-anchor="start" dx="-6">[09] COLOUR TIP</text>
+    <text x="1074" y="384">[10] STEEL ROD</text>
+  </g>
+  <g class="dw-t dw-t--view">
+    <text x="20" y="548">A · CUP / FRONT</text>
+    <text x="540" y="548">B · SAUCER / PLAN</text>
+    <text x="920" y="548">C · SPOON / TOP + SIDE</text>
+  </g>
+</svg>
