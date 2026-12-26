@@ -39,11 +39,15 @@ const pad = (n) => String(n).padStart(2, '0');
 // ---------- components ----------
 
 function nav(rel, current, page = '') {
-  const link = (href, label, key) => `<a href="${href}"${page === key ? ' class="is-current" aria-current="page"' : ''}>${label}</a>`;
+  const link = (href, label, key, cls = '') => {
+    const c = [cls, page === key && 'is-current'].filter(Boolean).join(' ');
+    return `<a href="${href}"${c ? ` class="${c}"` : ''}${page === key ? ' aria-current="page"' : ''}>${label}</a>`;
+  };
+  const first = current.name.split(' ')[0].toUpperCase();
   return `<header class="nav">
-  <nav class="nav__side" aria-label="Main">${link(`${rel}about/index.html`, 'About', 'about')}${link(`${rel}experience/index.html`, 'Experience', 'experience')}</nav>
+  <p class="nav__clock">${esc(first)}_BCN <time data-clock>&nbsp;</time></p>
   <a class="nav__mark" href="${rel}index.html" aria-label="Home">${esc(current.initials)}</a>
-  <nav class="nav__side nav__side--end" aria-label="More">${link(`${rel}projects/index.html`, 'Projects', 'projects')}${link(`${rel}contact/index.html`, 'Contact', 'contact')}</nav>
+  <nav class="nav__side nav__side--end" aria-label="Main">${link(`${rel}about/index.html`, 'About', 'about')}${link(`${rel}experience/index.html`, 'Experience', 'experience')}${link(`${rel}projects/index.html`, 'Projects', 'projects')}${link(`${rel}contact/index.html`, 'Contact', 'contact', 'nav__talk')}</nav>
 </header>`;
 }
 
@@ -81,6 +85,7 @@ function layout({ site, rel, title, description, body, page }) {
 <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png">
 </head>
 <body${draft ? ' class="is-draft"' : ''}>
+${page ? '' : `<script>${LOADER_JS.replace('%NAME%', esc(site.name.toUpperCase())).replace('%ROLE%', esc(site.role.toUpperCase()))}</script>`}
 <div class="page">
 ${nav(rel, site, page)}
 <main>
@@ -94,6 +99,8 @@ ${body.includes('data-show') ? `<script>${SHOW_JS}</script>` : ''}
 ${body.includes('data-preview') ? `<script>${PREVIEW_JS}</script>` : ''}
 ${body.includes('data-filters') ? `<script>${FILTER_JS}</script>` : ''}
 <script>${VIEW_JS}</script>
+<script>${CLOCK_JS}</script>
+<script>${SCRAMBLE_JS}</script>
 <script>${TOP_JS}</script>
 </body>
 </html>
@@ -254,13 +261,88 @@ function timeline(path, endNote, projects, rel, label = '') {
   </div>`;
 }
 
-// "View" cursor: over a project link the pointer becomes a small vermilion
-// circle with "View" written by hand. Mouse and trackpad only.
+// Opening screen, home page only, once per visit: a counter runs [0%] to [100%]
+// on the blue, with the name typed underneath, then the screen lifts.
+// Skipped with reduced motion. Injected right after <body> so nothing flashes.
+const LOADER_JS = `(function () {
+  try { if (sessionStorage.getItem('jb-loaded')) return; } catch (e) {}
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement;
+  root.classList.add('is-loading');
+  var el = document.createElement('div');
+  el.className = 'loader';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<p class="loader__count"><span>[</span><b style="font-weight:inherit">0</b><span>%]</span></p><p class="loader__meta" data-scramble>%NAME%<br>%ROLE%_PORTFOLIO</p>';
+  document.body.appendChild(el);
+  var num = el.querySelector('b');
+  var n = 0, loaded = document.readyState === 'complete', start = Date.now();
+  addEventListener('load', function () { loaded = true; });
+  (function tick() {
+    // Jumps of uneven size, like a real progress counter; waits at 90 until the page has loaded.
+    var cap = loaded ? 100 : 90;
+    if (n < cap) n = Math.min(cap, n + 1 + Math.floor(Math.random() * 9));
+    num.textContent = n;
+    if (n >= 100 || Date.now() - start > 6000) {
+      num.textContent = 100;
+      try { sessionStorage.setItem('jb-loaded', '1'); } catch (e) {}
+      setTimeout(function () {
+        el.classList.add('is-done');
+        root.classList.remove('is-loading');
+        setTimeout(function () { el.remove(); }, 900);
+      }, 250);
+      return;
+    }
+    setTimeout(tick, 70 + Math.random() * 90);
+  })();
+})();`;
+
+// Barcelona time next to the name in the top bar, updated every 20 seconds.
+const CLOCK_JS = `(function () {
+  var els = document.querySelectorAll('[data-clock]');
+  if (!els.length) return;
+  var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: true });
+  function set() { var t = fmt.format(new Date()).toUpperCase(); els.forEach(function (e) { e.textContent = t; }); }
+  set(); setInterval(set, 20000);
+})();`;
+
+// Typewriter text: characters arrive one by one through a few random glyphs.
+// Runs on [data-scramble] when it comes into view, and again on hover.
+const SCRAMBLE_JS = `(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var glyphs = '#%&*+=/<>_?!@$';
+  function run(el) {
+    if (el._busy) return; el._busy = true;
+    if (!el._html) el._html = el.innerHTML;
+    if (el._text == null) { el._text = ''; el.childNodes.forEach(function (n) { el._text += n.nodeName === 'BR' ? '\\n' : n.textContent; }); }
+    var text = el._text;
+    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\\n/g, '<br>'); };
+    var i = 0;
+    (function step() {
+      var rest = '';
+      if (i < text.length && text[i] !== '\\n' && text[i] !== ' ')
+        rest = '<span class="scramble-glyph">' + glyphs[Math.floor(Math.random() * glyphs.length)] + '</span>';
+      el.innerHTML = esc(text.slice(0, i)) + rest;
+      if (i++ < text.length) setTimeout(step, 28 + Math.random() * 30);
+      else { el.innerHTML = el._html; el._busy = false; }
+    })();
+  }
+  window.jbScramble = run;
+  var els = document.querySelectorAll('[data-scramble]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(function () { run(e.target); }, e.target.closest('.loader') ? 150 : document.documentElement.classList.contains('is-loading') ? 1900 : 200); } }); });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  els.forEach(function (el) { el.addEventListener('mouseenter', function () { run(el); }); });
+})();`;
+
+// "See more" label: over a project the pointer carries a small blue tag.
+// Mouse and trackpad only.
 const VIEW_JS = `(function () {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var targets = 'a.table__row, .tl__more, .tl__projects a, a.next, a.pcard';
+  var targets = '.table__row:not(.table__row--head), .tl__more, .tl__projects a, .tl__projects .is-soon, a.next, .pcard';
   var dot = document.createElement('div');
   dot.className = 'view-cursor';
+  dot.textContent = 'See more';
   dot.setAttribute('aria-hidden', 'true');
   document.body.appendChild(dot);
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -273,7 +355,9 @@ const VIEW_JS = `(function () {
   addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY;
-    var on = !!(e.target.closest && e.target.closest(targets));
+    var hit = e.target.closest && e.target.closest(targets);
+    var on = !!hit;
+    if (on) dot.textContent = hit.classList.contains('is-soon') ? 'Coming soon' : 'See more';
     if (on && !dot.classList.contains('is-on')) { cx = x; cy = y; }
     dot.classList.toggle('is-on', on);
     if (!raf) raf = requestAnimationFrame(loop);
@@ -359,7 +443,9 @@ function home(site, projects) {
   <div class="row hero__row">
     <p class="hero__line hero__line--2" aria-hidden="true">${esc(l2)}</p>
   </div>
-  <div class="row hero__foot" aria-hidden="true"></div>
+  <div class="row hero__foot">
+    <p class="scroll-cue"><a href="#about" data-scramble>[Scroll to explore]</a></p>
+  </div>
 </section>
 
 <section class="section about" id="about">
