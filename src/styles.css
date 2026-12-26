@@ -2,13 +2,6 @@
    White editorial grid: thin column lines, one sans family, large headline, small text blocks. */
 
 @font-face {
-  font-family: 'Nothing You Could Do';
-  src: url('../fonts/nothing-you-could-do.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Plex Mono';
   src: url('../fonts/ibm-plex-mono-400.woff2') format('woff2');
   font-weight: 400;
@@ -44,7 +37,6 @@
   --pad: 10px; /* inner padding of every grid cell */
   --mono: 'Plex Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace; /* typewriter labels: nav, clock, small tags, [Scroll to explore], See more, the loader */
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --hand: 'Nothing You Could Do', 'Bradley Hand', cursive; /* fine pen, the same as the CV; only for the one aside above the path */
   /* Type scale: Archivo at 400 in four sizes (plus the giant display sizes). */
   --t-head: 22px;
   --t-body: 15px;
@@ -199,7 +191,7 @@ section[id], .tl { scroll-margin-top: 56px; }
 .about__tagline { font-size: var(--t-body); font-weight: 700; line-height: 1.25; margin-top: 6px; }
 .about__more { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 680px; margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--ink); text-align: left; }
 /* The last paragraph reads as a hand-written aside, with an arrow pointing down to the path. */
-.about__aside { position: relative; margin-top: 40px; max-width: 32ch; font-family: var(--hand); font-size: 21px; line-height: 1.3; color: var(--pen); transform: rotate(-1deg); }
+.about__aside { position: relative; margin-top: 40px; max-width: 32ch; font-size: var(--t-body); line-height: 1.45; }
 .about__arrow { display: block; width: 28px; height: 42px; margin: 8px auto 0; overflow: visible; }
 .about__arrow path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -816,7 +808,9 @@ html.is-loading body { overflow: hidden; }
 .ab__title { font-size: clamp(64px, 9.6vw, 190px); font-weight: 400; line-height: 0.92; letter-spacing: -0.055em; color: var(--pen); margin-left: -0.06em; }
 .ab__hello { margin-top: clamp(28px, 4vh, 48px); font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; }
 .ab__text { margin-top: 16px; max-width: 44ch; }
-.ab__aside { margin-top: 28px; max-width: 30ch; font-family: var(--hand); font-size: 21px; line-height: 1.3; color: var(--pen); }
+.ab__aside { margin-top: 28px; max-width: 36ch; font-size: var(--t-body); line-height: 1.5; color: var(--ink); }
+.ab__next { margin-top: 36px; font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; }
+.ab__next a:hover { color: var(--pen); }
 .cv__label { padding-top: 40px; }
 .cv .work__head { padding-inline: 0; }
 
@@ -845,5 +839,4 @@ html.is-loading body { overflow: hidden; }
 .hero__role, .ab__hello { color: var(--pen); }
 .work__head .section__label { font-size: var(--t-small); }
 @media (max-width: 760px) { .hero { min-height: 72svh; } }
-.ab__arrow { margin: 10px 0 0 40px; }
 .ab__path .tl__label { font-family: var(--mono); }
