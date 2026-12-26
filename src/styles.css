@@ -2,8 +2,8 @@
    White editorial grid: thin column lines, one sans family, large headline, small text blocks. */
 
 @font-face {
-  font-family: 'Gochi Hand';
-  src: url('../fonts/gochi-hand.woff2') format('woff2');
+  font-family: 'Nothing You Could Do';
+  src: url('../fonts/nothing-you-could-do.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -23,14 +23,14 @@
   --line: #e4e4e4;
   --hover: #f5f5f3;
   --paper: #f4f3ef; /* soft background behind the CV cards */
-  --pen: #e8401c; /* vermilion accent: "About me", the JB mark, the current timeline stop, the full stop of "Let's talk." and hover underlines */
+  --pen: #3f4f78; /* blue accent, the same as the CV: the JB mark, the current timeline stop, the full stop of "Let's talk.", buttons and hover underlines */
   --gutter: 24px;
   --cols: 12;
   --line-every: calc(100% / 6); /* a vertical rule every two columns */
   --pad: 10px; /* inner padding of every grid cell */
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --hand: 'Gochi Hand', 'Marker Felt', 'Comic Sans MS', cursive;
-  /* Type scale: Archivo at 400 in four sizes (plus the giant display sizes); Gochi Hand for notes. */
+  --hand: 'Nothing You Could Do', 'Bradley Hand', cursive; /* fine pen, the same as the CV; only for the one aside above the path */
+  /* Type scale: Archivo at 400 in four sizes (plus the giant display sizes). */
   --t-head: 22px;
   --t-body: 15px;
   --t-small: 11px;
@@ -151,24 +151,24 @@ section[id], .tl { scroll-margin-top: 56px; }
 .about__title {
   position: relative;
   margin-top: -0.42em;
-  font-family: var(--hand);
   font-weight: 400;
-  font-size: clamp(100px, 18vw, 300px);
+  font-size: clamp(72px, 13vw, 220px);
   line-height: 0.9;
-  letter-spacing: -0.01em;
-  color: var(--pen);
+  letter-spacing: -0.055em;
+  word-spacing: 0.12em;
+  color: var(--ink);
   pointer-events: none; /* lets the photo underneath catch the hover */
   transition: color 0.4s ease;
 }
-/* Hovering the photo brings it to colour and lets the title step back to black. */
-.about__photo:hover + .about__title { color: var(--ink); }
+/* Hovering the photo brings it to colour and tints the title. */
+.about__photo:hover + .about__title { color: var(--pen); }
 /* Intro: one centred column, sizes stepping down: greeting, tagline, then body text. */
 .about__intro { grid-column: 1 / -1; display: grid; justify-items: center; margin-top: 32px; }
 .about__hello { font-size: var(--t-head); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
 .about__tagline { font-size: var(--t-body); font-weight: 700; line-height: 1.25; margin-top: 6px; }
 .about__more { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 680px; margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--ink); text-align: left; }
 /* The last paragraph reads as a hand-written aside, with an arrow pointing down to the path. */
-.about__aside { position: relative; margin-top: 40px; max-width: 30ch; font-family: var(--hand); font-size: 22px; line-height: 1.15; transform: rotate(-2deg); }
+.about__aside { position: relative; margin-top: 40px; max-width: 32ch; font-family: var(--hand); font-size: 21px; line-height: 1.3; color: var(--pen); transform: rotate(-1deg); }
 .about__arrow { display: block; width: 28px; height: 42px; margin: 8px auto 0; overflow: visible; }
 .about__arrow path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -217,26 +217,24 @@ section[id], .tl { scroll-margin-top: 56px; }
   justify-self: start;
   margin-top: 10px;
   padding: 3px 12px 1px;
-  font-family: var(--hand);
-  font-size: 17px;
-  line-height: 1.1;
-  border: 1.3px solid var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.3;
+  border: 1px solid var(--ink);
   border-radius: 999px;
-  transform: rotate(-3deg);
 }
-.tl__stop--left .tl__tag { justify-self: end; transform: rotate(2.5deg); }
+.tl__stop--left .tl__tag { justify-self: end; }
 
 /* Hand-written asides with a small arrow. */
 .tl__note,
-.tl__endnote { position: absolute; margin: 0; font-family: var(--hand); font-size: 20px; line-height: 1.1; white-space: nowrap; }
+.tl__endnote { position: absolute; margin: 0; font-size: var(--t-small); line-height: 1.3; color: var(--mute); white-space: nowrap; }
 .tl__note { top: -96px; }
-.tl__stop--left .tl__note { right: 60px; transform: rotate(-4deg); }
-.tl__stop--right .tl__note { left: 60px; transform: rotate(3deg); }
+.tl__stop--left .tl__note { right: 60px; }
+.tl__stop--right .tl__note { left: 60px; }
 .tl__arrow { display: block; width: 44px; height: 30px; margin-top: 2px; overflow: visible; }
 .tl__arrow path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .tl__stop--left .tl__arrow { margin-left: auto; margin-right: -30px; }
 .tl__stop--right .tl__arrow { margin-left: -30px; transform: scaleX(-1); }
-.tl__endnote { left: var(--wx); top: var(--wy); transform: translate(calc(-100% - 18px), -55%) rotate(-3deg); }
+.tl__endnote { left: var(--wx); top: var(--wy); transform: translate(calc(-100% - 18px), -55%); }
 
 /* Pictures under a stop: cut-outs floating on the page. */
 .tl__media { width: 100%; margin-top: 18px; }
@@ -556,7 +554,7 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 
 .cv { background: var(--paper); padding: 0 clamp(16px, 5vw, 80px) 120px; border-bottom: 1px solid var(--line); }
 .cv__head { padding-block: 100px 40px; }
-.cv__title, .page__title { font-family: var(--hand); font-weight: 400; color: var(--pen); font-size: clamp(80px, 12vw, 200px); line-height: 0.9; }
+.cv__title, .page__title { font-weight: 400; color: var(--ink); font-size: clamp(64px, 10vw, 170px); line-height: 0.9; letter-spacing: -0.055em; word-spacing: 0.12em; }
 
 /* ---------- experience page ---------- */
 
@@ -677,8 +675,8 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
   .tl__line--wide { display: none; }
   .tl__line--narrow { display: block; }
   .tl__dot, .tl__stop { left: var(--nx); top: var(--ny); }
-  .tl__endnote { left: var(--nx); top: var(--ny); transform: translate(18px, -55%) rotate(-3deg); }
-  .tl__stop--left .tl__note, .tl__stop--right .tl__note { left: 26px; right: auto; top: -64px; transform: rotate(-3deg); }
+  .tl__endnote { left: var(--nx); top: var(--ny); transform: translate(18px, -55%); }
+  .tl__stop--left .tl__note, .tl__stop--right .tl__note { left: 26px; right: auto; top: -64px; }
   .tl__stop--left .tl__arrow, .tl__stop--right .tl__arrow { display: none; }
   .tl__stop--left .tl__tag { justify-self: start; }
   .tl__stop--left .tl__more { justify-self: start; }
