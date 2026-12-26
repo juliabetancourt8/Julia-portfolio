@@ -969,3 +969,8 @@ html.is-loading body { overflow: hidden; }
 
 .rl__axis .rl__year--first { transform: none; }
 @media (max-width: 760px) { .rl__hint::after { content: none; } .rl__hint { font-size: 0; } .rl__hint::before { content: '[Drag · tap a stage]'; font-size: var(--t-small); } }
+
+/* Tools & languages: one compact band of five short columns. */
+.tband { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tband ul { margin-top: 12px; display: grid; gap: 4px; font-size: 14px; }
+@media (max-width: 760px) { .tband { grid-template-columns: 1fr 1fr; row-gap: 28px; } }

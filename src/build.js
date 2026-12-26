@@ -789,6 +789,9 @@ function cvPage(site, projects) {
     <h2 class="cvx__title">${title}</h2>
     <div class="cvx__body">${inner}</div>
   </section>`;
+  // Tools and languages side by side, one short column each.
+  const toolsBand = `<div class="tband">${cv.skills.map((g) => `<div class="tband__col"><p class="mono mute">${t(g.title)}</p><ul>${String(g.text).replace(/\.$/, '').replace(/ for research.*$/, '').replace(/\(([^)]*)\)/, (m, inner) => ', ' + inner).split(/,\s*/).filter((x) => x && !/Creative Suite/.test(x)).map((x) => `<li>${t(x.trim())}</li>`).join('')}</ul></div>`).join('')}
+    <div class="tband__col"><p class="mono mute">Languages</p><ul>${cv.languages.map(([k, v]) => `<li>${t(k)} <span class="mute">${t(v)}</span></li>`).join('')}</ul></div></div>`;
   const lensList = `<ul class="cvx__list">${site.services.map((sv) => {
     const count = projects.filter((p) => p.categories.includes(sv.tag)).length;
     return `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(sv.title)}</span>${count ? `<br><a class="cvx__mute cvx__link" href="../projects/index.html#${sv.tag}">See projects ↗</a>` : ''}</p><p class="cvx__text">${t(sv.text)}</p></li>`;
@@ -807,10 +810,9 @@ function cvPage(site, projects) {
 ${ruler(site.path, projects, '../')}
 <div class="cvx">
   ${block(1, 'Experience', 'experience', `<ol class="cvx__list">${cv.experience.map(entry).join('')}</ol>`)}
-  ${block(2, 'Education', 'education', `<ol class="cvx__list">${cv.education.map(entry).join('')}</ol>`)}
-  ${block(3, 'What I do', 'lenses', lensList)}
-  ${block(4, 'Tools', 'tools', `<ul class="cvx__list">${cv.skills.map((g) => `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(g.title)}</span></p><p class="cvx__text">${t(g.text)}</p></li>`).join('')}</ul>`)}
-  ${block(5, 'Languages', 'languages', `<ul class="cvx__list cvx__list--tight">${cv.languages.map(([k, v]) => `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(k)}</span>_${t(v)}</p></li>`).join('')}</ul>`)}
+  ${block(2, 'Tools & languages', 'tools', toolsBand)}
+  ${block(3, 'Education', 'education', `<ol class="cvx__list">${cv.education.map(entry).join('')}</ol>`)}
+  ${block(4, 'What I do', 'lenses', lensList)}
 </div>`;
 }
 
