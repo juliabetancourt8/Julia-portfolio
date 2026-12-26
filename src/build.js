@@ -47,7 +47,7 @@ function nav(rel, current, page = '') {
   return `<header class="nav">
   <p class="nav__clock">${esc(first)}_BCN <time data-clock>&nbsp;</time></p>
   <a class="nav__mark" href="${rel}index.html" aria-label="Home">${esc(current.initials)}</a>
-  <nav class="nav__side nav__side--end" aria-label="Main">${link(`${rel}about/index.html`, 'About', 'about')}${link(`${rel}experience/index.html`, 'Experience', 'experience')}${link(`${rel}projects/index.html`, 'Projects', 'projects')}${link(`${rel}contact/index.html`, 'Contact', 'contact', 'nav__talk')}</nav>
+  <nav class="nav__side nav__side--end" aria-label="Main">${link(`${rel}about/index.html`, 'About', 'about')}${link(`${rel}projects/index.html`, 'Projects', 'projects')}${link(`${rel}contact/index.html`, 'Contact', 'contact', 'nav__talk')}</nav>
 </header>`;
 }
 
@@ -669,6 +669,24 @@ function cvPage(site, projects) {
     ${inner}
   </section>`;
   const ab = site.about;
+  const mono = (x) => t(x).replace(/–/g, '/');
+  // One line per role, set like a typed list: PLACE_DATES / ROLE / CITY, the details beside it.
+  const entry = (e) => {
+    const [role, ...where] = String(e.role).split(' · ');
+    return `<li class="cvx__item">
+        <p class="cvx__mono"><span class="cvx__mute">${t(e.place)}_${mono(e.when)}</span><br><span class="cvx__ink">${t(role)}</span>${where.length ? `<br><span class="cvx__mute">${t(where.join(' · '))}</span>` : ''}</p>
+        ${e.points ? `<ul class="cvx__points">${e.points.map((x) => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
+      </li>`;
+  };
+  const block = (n, title, id, inner) => `<section class="row cvx__block" id="${id}">
+    <p class="cvx__num">${String(n).padStart(3, '0')}</p>
+    <h2 class="cvx__title">${title}</h2>
+    <div class="cvx__body">${inner}</div>
+  </section>`;
+  const lensList = `<ul class="cvx__list">${site.services.map((sv) => {
+    const count = projects.filter((p) => p.categories.includes(sv.tag)).length;
+    return `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(sv.title)}</span>${count ? `<br><a class="cvx__mute cvx__link" href="../projects/index.html#${sv.tag}">See projects ↗</a>` : ''}</p><p class="cvx__text">${t(sv.text)}</p></li>`;
+  }).join('')}</ul>`;
   return `
 <section class="row ab">
   ${ab.photo ? `<img class="ab__photo" src="../${esc(ab.photo.src)}" alt="${plain(ab.photo.alt)}" width="800" height="800">` : ''}
@@ -683,22 +701,13 @@ function cvPage(site, projects) {
 <section class="ab__path" id="path">
   ${timeline(site.path, site.pathEnd, projects, '../', 'How I got here')}
 </section>
-${lenses(site, projects, '../')}
-<article class="cv">
-  <div class="row work__head cv__label"><p class="section__label">CV</p></div>
-  ${section('Experience', `<ol class="cv__grid cv__grid--2">${cv.experience.map(job).join('')}</ol>`)}
-  ${section('Education', `<ol class="cv__grid cv__grid--3">${cv.education.map(job).join('')}</ol>`)}
-  ${section('Tools', `<ul class="cv__grid cv__grid--4">${cv.skills
-    .map((g) => `<li class="card cv__tool"><h3 class="cv__tool-title">${t(g.title)}</h3><p class="cv__tool-text">${t(g.text)}</p></li>`)
-    .join('')}</ul>`)}
-  <div class="cv__grid cv__grid--2 cv__pair">
-    ${section('Languages', `<ul class="card cv__lines cv__lines--pairs">${cv.languages.map(([k, v]) => `<li><span>${t(k)}</span><span class="cv__muted">${t(v)}</span></li>`).join('')}</ul>`)}
-    ${section('Contact', `<ul class="card cv__lines cv__lines--pairs">
-      ${contact.email ? `<li><span>Email</span><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>` : ''}
-      ${contact.linkedin ? `<li><span>LinkedIn</span><a href="${esc(contact.linkedin)}">julia-betancourt8</a></li>` : ''}
-    </ul>`)}
-  </div>
-</article>`;
+<div class="cvx">
+  ${block(1, 'Experience', 'experience', `<ol class="cvx__list">${cv.experience.map(entry).join('')}</ol>`)}
+  ${block(2, 'Education', 'education', `<ol class="cvx__list">${cv.education.map(entry).join('')}</ol>`)}
+  ${block(3, 'What I do', 'lenses', lensList)}
+  ${block(4, 'Tools', 'tools', `<ul class="cvx__list">${cv.skills.map((g) => `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(g.title)}</span></p><p class="cvx__text">${t(g.text)}</p></li>`).join('')}</ul>`)}
+  ${block(5, 'Languages', 'languages', `<ul class="cvx__list cvx__list--tight">${cv.languages.map(([k, v]) => `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(k)}</span>_${t(v)}</p></li>`).join('')}</ul>`)}
+</div>`;
 }
 
 // The experience page: the hand-drawn line, each stop leading to its projects.
@@ -843,7 +852,8 @@ async function build() {
   await write('index.html', layout({ site, rel: '', title: `${site.name} · ${site.role}`, description: site.hero.statement, body: home(site, projects) }));
   await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Campaign thinking, product thinking and social content projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
   await write('contact/index.html', layout({ site, rel: '../', title: `Contact · ${site.name}`, description: "Let's talk.", page: 'contact', body: contactPage(site) }));
-  await write('experience/index.html', layout({ site, rel: '../', title: `Experience · ${site.name}`, description: 'How I got here, and the projects I made along the way.', page: 'experience', body: experiencePage(site, projects) }));
+  // Experience now lives inside About; the old address forwards there.
+  await write('experience/index.html', `<!doctype html><meta charset="utf-8"><title>Experience · ${esc(site.name)}</title><meta http-equiv="refresh" content="0; url=../about/index.html#experience"><link rel="canonical" href="../about/index.html#experience"><a href="../about/index.html#experience">Experience</a>\n`);
   await write('about/index.html', layout({ site, rel: '../', title: `About · ${site.name}`, description: site.about.tagline, page: 'about', body: cvPage(site, projects) }));
   const pages = projects.filter(live);
   for (const [i, p] of projects.entries()) {
