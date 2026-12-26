@@ -130,6 +130,12 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .nav__side a.is-current::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--pen); vertical-align: 2px; }
 .nav__mark { font-family: var(--font); font-size: 17px; letter-spacing: -0.03em; text-transform: none; color: var(--pen); }
 .nav__clock { color: var(--mute); white-space: nowrap; }
+.nav__start { display: flex; align-items: center; gap: 28px; min-width: 0; }
+/* EN ES CAT: the current language in ink, the others grey. */
+.nav__lang { display: flex; gap: 8px; margin: 0; }
+.nav__lang a { color: var(--mute); }
+.nav__lang a:hover { color: var(--ink); text-decoration: none; }
+.nav__lang .is-current { color: var(--ink); font-weight: 500; }
 .nav__clock time { font-variant-numeric: tabular-nums; }
 .nav__side a.nav__talk { background: var(--pen); color: var(--bg); padding: 2px 6px; margin: -2px -6px -2px 0; }
 .nav__side a.nav__talk:hover { text-decoration: none; background: var(--ink); }
@@ -679,7 +685,8 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 @media (max-width: 760px) {
   :root { --gutter: 12px; --cols: 4; --line-every: 50%; --pad: 8px; }
 
-  .nav { grid-template-columns: auto 1fr; gap: 12px; }
+  .nav { grid-template-columns: auto auto 1fr; gap: 12px; }
+  .nav__lang { gap: 6px; }
   .nav__clock { display: none; }
   .nav__mark { order: -1; }
   .nav__side, .nav__side--end { gap: 12px; }

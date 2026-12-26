@@ -37,27 +37,71 @@ const plain = (s) => esc(String(s ?? '').replace(/\s*\[\[.+?\]\]/g, '').trim());
 
 const pad = (n) => String(n).padStart(2, '0');
 
+// ---------- languages ----------
+// English is the source and lives at the root; the others are built into /es/ and /ca/
+// from the dictionaries in content/i18n/ (English text → translation).
+// Anything a dictionary does not have stays in English, and the build lists it.
+
+const LANGS = [
+  { code: 'en', label: 'EN', dir: '' },
+  { code: 'es', label: 'ES', dir: 'es/' },
+  { code: 'ca', label: 'CAT', dir: 'ca/' },
+];
+const ORIGIN = 'https://juliabetan.com/';
+let lang = LANGS[0];
+let up = ''; // from a language's root back to the site root, where the images and fonts are
+let dict = {};
+let same = new Set(); // names and words that read the same in every language
+const missing = new Set();
+
+const L = (s) => {
+  if (lang.code === 'en' || s == null) return s;
+  if (Object.hasOwn(dict, s)) return dict[s];
+  // Text still waiting for Júlia ([[...]]) is not on a published page yet: no need to list it.
+  if (!same.has(s) && !s.includes('[[')) missing.add(s);
+  return s;
+};
+
+// Keys whose values are never text for visitors (paths, ids, positions).
+const KEEP = new Set(['slug', 'src', 'preview', 'tag', 'tags', 'categories', 'link', 'from', 'to', 'at', 'lane', 'drawing', 'size', 'ratio', 'coverSize', 'email', 'linkedin', 'lines', 'initials', 'approval', 'word', 'order', 'note', 'projects']);
+function translate(v, key) {
+  if (KEEP.has(key)) return v;
+  if (typeof v === 'string') return /^\[\[.*\]\]$/.test(v) || !/[A-Za-z]/.test(v) || /^\S*[/@]\S*$/.test(v) ? v : L(v);
+  if (Array.isArray(v)) return v.map((x) => translate(x));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, translate(x, k)]));
+  return v;
+}
+
 // ---------- components ----------
 
-function nav(rel, current, page = '') {
+// EN · ES · CAT: each one leads to the same page in that language.
+function langSwitch(rel, path) {
+  return `<p class="nav__lang" aria-label="${L('Language')}">${LANGS.map((l) =>
+    l === lang
+      ? `<span class="is-current" aria-current="true" lang="${l.code}">${l.label}</span>`
+      : `<a href="${rel}${up}${l.dir}${path}" hreflang="${l.code}" lang="${l.code}">${l.label}</a>`,
+  ).join('')}</p>`;
+}
+
+function nav(rel, current, page = '', path = '') {
   const link = (href, label, key, cls = '') => {
     const c = [cls, page === key && 'is-current'].filter(Boolean).join(' ');
     return `<a href="${href}"${c ? ` class="${c}"` : ''}${page === key ? ' aria-current="page"' : ''}>${label}</a>`;
   };
   const first = current.name.split(' ')[0].toUpperCase();
   return `<header class="nav">
-  <p class="nav__clock">${esc(first)}_BCN <time data-clock>&nbsp;</time></p>
-  <a class="nav__mark" href="${rel}index.html" aria-label="Home">${esc(current.initials)}</a>
-  <nav class="nav__side nav__side--end" aria-label="Main">${link(`${rel}about/index.html`, 'About', 'about')}${link(`${rel}projects/index.html`, 'Projects', 'projects')}${link(`${rel}contact/index.html`, 'Contact', 'contact', 'nav__talk')}</nav>
+  <div class="nav__start"><p class="nav__clock">${esc(first)}_BCN <time data-clock>&nbsp;</time></p>${langSwitch(rel, path)}</div>
+  <a class="nav__mark" href="${rel}index.html" aria-label="${L('Home')}">${esc(current.initials)}</a>
+  <nav class="nav__side nav__side--end" aria-label="${L('Main')}">${link(`${rel}about/index.html`, L('About'), 'about')}${link(`${rel}projects/index.html`, L('Projects'), 'projects')}${link(`${rel}contact/index.html`, L('Contact'), 'contact', 'nav__talk')}</nav>
 </header>`;
 }
 
 function figure(img, rel, { caption, cls = '' } = {}) {
   const ratio = img.ratio || '4/3';
   const media = img.src
-    ? `<img src="${rel}${esc(img.src)}" alt="${plain(img.alt)}" loading="lazy">`
+    ? `<img src="${rel}${up}${esc(img.src)}" alt="${plain(img.alt)}" loading="lazy">`
     : `<div class="figure__ph">${draft ? `<span>${esc(img.note || 'Image')}</span>` : ''}</div>`;
-  const sample = img.sample ? `<span class="figure__sample">Sample image</span>` : '';
+  const sample = img.sample ? `<span class="figure__sample">${L('Sample image')}</span>` : '';
   return `<figure class="figure ${cls}${img.cutout ? ' figure--cutout' : ''}"><div class="figure__frame" style="aspect-ratio:${ratio}">${media}${sample}</div>${
     caption ? `<figcaption>${t(caption)}</figcaption>` : ''
   }</figure>`;
@@ -71,24 +115,26 @@ function footer(site, rel) {
 </footer>`;
 }
 
-function layout({ site, rel, title, description, body, page }) {
+function layout({ site, rel, title, description, body, page, path = '' }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang.code}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${plain(description)}">
-<link rel="preload" href="${rel}fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${rel}assets/site.css">
-<link rel="icon" href="${rel}favicon.ico" sizes="32x32">
-<link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${rel}apple-touch-icon.png">
+<link rel="preload" href="${rel}${up}fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${rel}${up}assets/site.css">
+<link rel="icon" href="${rel}${up}favicon.ico" sizes="32x32">
+<link rel="icon" href="${rel}${up}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${rel}${up}apple-touch-icon.png">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${l.dir}${path.replace(/index\.html$/, '')}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${ORIGIN}${path.replace(/index\.html$/, '')}">
 </head>
 <body${draft ? ' class="is-draft"' : ''}>
 ${`<script>${LOADER_JS.replace('%NAME%', esc(site.name.toUpperCase())).replace('%ROLE%', esc(site.role.toUpperCase()))}</script>`}
 <div class="page">
-${nav(rel, site, page)}
+${nav(rel, site, page, path)}
 <main>
 ${body}
 </main>
@@ -96,12 +142,12 @@ ${footer(site, rel)}
 </div>
 ${body.includes('data-slider') ? `<script>${SLIDER_JS}</script>` : ''}
 ${body.includes('data-tl') ? `<script>${LINE_JS}</script>` : ''}
-${body.includes('data-ruler') ? `<script>${RULER_JS}</script>` : ''}
+${body.includes('data-ruler') ? `<script>${RULER_JS.replace('%TODAY%', esc(L('Today')))}</script>` : ''}
 ${body.includes('data-show') ? `<script>${SHOW_JS}</script>` : ''}
 ${body.includes('data-drawing') ? `<script>${DRAW_JS}</script>` : ''}
 ${body.includes('data-preview') ? `<script>${PREVIEW_JS}</script>` : ''}
 ${body.includes('data-filters') ? `<script>${FILTER_JS}</script>` : ''}
-<script>${VIEW_JS}</script>
+<script>${VIEW_JS.replace(/%SEE%/g, esc(L('See more'))).replace(/%SOON%/g, esc(L('Coming soon')))}</script>
 <script>${CLOCK_JS}</script>
 ${body.includes('data-name') ? `<script>${NAME_JS}</script>` : ''}
 <script>${SCRAMBLE_JS}</script>
@@ -196,7 +242,7 @@ function stopMedia(s, rel) {
   const slides = s.images
     .map(
       (img, i) => `<figure class="tl__slide${i === 0 ? ' is-active' : ''}${img.kind === 'logo' ? ' tl__slide--logo' : ''}"${i ? ' aria-hidden="true"' : ''}>
-              <img src="${rel}${esc(img.src)}" alt="${plain(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy">
+              <img src="${rel}${up}${esc(img.src)}" alt="${plain(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy">
               ${img.caption ? `<figcaption class="small">${t(img.caption)}</figcaption>` : ''}
             </figure>`,
     )
@@ -378,7 +424,7 @@ const VIEW_JS = `(function () {
   var targets = '.table__row:not(.table__row--head), .tl__more, .tl__projects a, .tl__projects .is-soon, a.next, .pcard, .hcard';
   var dot = document.createElement('div');
   dot.className = 'view-cursor';
-  dot.textContent = 'See more';
+  dot.textContent = '%SEE%';
   dot.setAttribute('aria-hidden', 'true');
   document.body.appendChild(dot);
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -393,7 +439,7 @@ const VIEW_JS = `(function () {
     x = e.clientX; y = e.clientY;
     var hit = e.target.closest && e.target.closest(targets);
     var on = !!hit;
-    if (on) dot.textContent = hit.classList.contains('is-soon') ? 'Coming soon' : 'See more';
+    if (on) dot.textContent = hit.classList.contains('is-soon') ? '%SOON%' : '%SEE%';
     if (on && !dot.classList.contains('is-on')) { cx = x; cy = y; }
     dot.classList.toggle('is-on', on);
     if (!raf) raf = requestAnimationFrame(loop);
@@ -472,10 +518,10 @@ function ruler(path, projects, rel) {
   const card = (s) => {
     const [role, ...where] = String(s.role).split(' · ');
     const links = (s.projects || []).map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean)
-      .map((p) => live(p) ? `<a href="${rel}work/${p.slug}/index.html">${esc(p.title)} ↗</a>` : `<span class="mute">${esc(p.title)} · Soon</span>`);
+      .map((p) => live(p) ? `<a href="${rel}work/${p.slug}/index.html">${esc(p.title)} ↗</a>` : `<span class="mute">${esc(p.title)} · ${L('Soon')}</span>`);
     const linked = s.link && projects.find((p) => s.link.includes(`/${p.slug}/`));
-    if (s.link && (!linked || live(linked))) links.push(`<a href="${rel}${esc(s.link)}">View project ↗</a>`);
-    else if (linked) links.push(`<span class="mute">${esc(linked.title)} · Soon</span>`);
+    if (s.link && (!linked || live(linked))) links.push(`<a href="${rel}${esc(s.link)}">${L('View project')} ↗</a>`);
+    else if (linked) links.push(`<span class="mute">${esc(linked.title)} · ${L('Soon')}</span>`);
     const img = (s.images || [])[0];
     return `<article class="rl__card${s.i === stops.length - 1 ? ' is-on' : ''}" data-i="${s.i}" id="stage-${s.i + 1}">
       <p class="rl__num">${pad(s.i + 1)}</p>
@@ -488,20 +534,20 @@ function ruler(path, projects, rel) {
         <p>${t(s.learned)}</p>
         ${links.length ? `<p class="mono rl__links">${links.join('')}</p>` : ''}
       </div>
-      ${img ? `<figure class="rl__img"><img src="${rel}${esc(img.src)}" alt="${plain(img.alt)}" loading="lazy"></figure>` : '<div class="rl__img"></div>'}
+      ${img ? `<figure class="rl__img"><img src="${rel}${up}${esc(img.src)}" alt="${plain(img.alt)}" loading="lazy"></figure>` : '<div class="rl__img"></div>'}
     </article>`;
   };
   const bar = (s) => `<button type="button" class="rl__bar${s.at ? ' rl__bar--point' : ''}${s.to === null ? ' rl__bar--now' : ''}${s.i === stops.length - 1 ? ' is-on' : ''}" data-i="${s.i}" ${s.at ? `data-at="${s.at}"` : `data-from="${s.from}" data-to="${s.to ?? ''}"`} aria-controls="stage-${s.i + 1}" aria-label="${plain(s.place)}, ${plain(s.when)}"><span class="rl__n">${pad(s.i + 1)}</span><span class="rl__name">${t(s.place)}</span></button>`;
   return `<section class="rl" id="path" data-ruler>
   <div class="row rl__head">
-    <p class="section__label">How I got here</p>
-    <p class="rl__hint">[Hover or tap a stage]</p>
+    <p class="section__label">${L('How I got here')}</p>
+    <p class="rl__hint">${L('[Hover or tap a stage]')}</p>
   </div>
   <div class="rl__scroll">
     <div class="rl__inner">
       <div class="rl__axis" aria-hidden="true"></div>
       <div class="rl__overlay" aria-hidden="true"></div>
-      ${LANES.map(([key, label], n) => `<p class="rl__lane-label" style="grid-row:${n + 2}">${label}</p>
+      ${LANES.map(([key, label], n) => `<p class="rl__lane-label" style="grid-row:${n + 2}">${L(label)}</p>
       <div class="rl__lane" data-lane="${key}" style="grid-row:${n + 2}">${stops.filter((s) => s.lane === key).map(bar).join('')}</div>`).join('\n      ')}
     </div>
   </div>
@@ -530,7 +576,7 @@ const RULER_JS = `(function () {
     if (mo === 0 && Math.abs(m - nowM) > 2) html += '<span class="rl__year' + (m === start ? ' rl__year--first' : '') + '" style="left:' + x(m) + '%">' + (m / 12) + '</span>';
   }
   axis.innerHTML = html;
-  root.querySelector('.rl__overlay').innerHTML = '<span class="rl__today" style="left:' + x(nowM + 0.5) + '%"><span>Today</span></span>';
+  root.querySelector('.rl__overlay').innerHTML = '<span class="rl__today" style="left:' + x(nowM + 0.5) + '%"><span>%TODAY%</span></span>';
   axis.style.setProperty('--now', x(nowM + 0.5) + '%');
   bars.forEach(function (b, k) {
     b.style.setProperty('--k', k);
@@ -576,19 +622,19 @@ function home(site, projects) {
   const shown = projects.filter((p) => homePic(p));
 
   return `
-<section class="hero" aria-label="Intro">
+<section class="hero" aria-label="${L('Intro')}">
   <div class="row hero__main">
     <div class="hero__block">
       <h1 class="hero__name" data-name aria-label="${esc(l1)} ${esc(l2)}"><span class="hero__word" aria-hidden="true">${[...l1].map((c) => `<span class="hero__ch">${esc(c)}</span>`).join('')}</span><span class="hero__word" aria-hidden="true">${[...l2].map((c) => `<span class="hero__ch">${esc(c)}</span>`).join('')}</span></h1>
-      <p class="hero__role">${t(site.role)}<br>Based in ${t(site.location)}</p>
+      <p class="hero__role">${t(site.role)}<br>${L('Based in')} ${t(site.location)}</p>
       <p class="hero__year">Portfolio_${new Date().getFullYear()}</p>
     </div>
   </div>
   <div class="row hero__foot">
-    <p class="scroll-cue"><a href="#about" data-scramble>[Scroll to explore]</a></p>
+    <p class="scroll-cue"><a href="#about" data-scramble>${L('[Scroll to explore]')}</a></p>
     <ul class="hero__links">
       ${contact.linkedin ? `<li><a href="${esc(contact.linkedin)}" target="_blank" rel="noopener" data-scramble>LinkedIn</a> <span aria-hidden="true">↗</span></li>` : ''}
-      ${contact.cv ? `<li><a href="${esc(contact.cv)}" download data-scramble>CV</a> <span aria-hidden="true">↓</span></li>` : ''}
+      ${contact.cv ? `<li><a href="${up}${esc(contact.cv)}" download data-scramble>CV</a> <span aria-hidden="true">↓</span></li>` : ''}
       ${contact.email ? `<li><a href="mailto:${esc(contact.email)}" data-scramble>Email</a> <span aria-hidden="true">↗</span></li>` : ''}
     </ul>
   </div>
@@ -596,14 +642,14 @@ function home(site, projects) {
 
 <section class="section work" id="work">
   <div class="row work__head">
-    <p class="section__label">Selected work</p>
+    <p class="section__label">${L('Selected work')}</p>
     <p class="work__count">(${pad(shown.length)})</p>
   </div>
   <div class="hgrid">
     ${shown.map((p, i) => homeCard(site, p, i)).join('\n    ')}
   </div>
   <div class="row work__foot">
-    <p class="scroll-cue work__all"><a href="projects/index.html" data-scramble>[All projects]</a></p>
+    <p class="scroll-cue work__all"><a href="projects/index.html" data-scramble>${L('[All projects]')}</a></p>
   </div>
 </section>`;
 }
@@ -614,7 +660,7 @@ function homeCard(site, p, i) {
   const year = /\[\[/.test(p.year || '') ? '' : p.year;
   const tag = live(p) ? 'a' : 'div';
   return `<${tag} class="hcard hcard--${i % 3}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="work/${p.slug}/index.html"` : ''}>
-      <span class="hcard__media${pic.cutout ? ' hcard__media--cutout' : ''}"><img src="${esc(pic.src)}" alt="${plain(p.cover && p.cover.alt)}" loading="lazy"></span>
+      <span class="hcard__media${pic.cutout ? ' hcard__media--cutout' : ''}"><img src="${up}${esc(pic.src)}" alt="${plain(p.cover && p.cover.alt)}" loading="lazy"></span>
       <span class="hcard__meta"><span class="hcard__num">${pad(i + 1)}</span><span class="hcard__title">${esc(p.title)}</span><span class="hcard__tags">${esc(tags(site, p))}${year ? ` · ${esc(year)}` : ''}</span></span>
     </${tag}>`;
 }
@@ -643,7 +689,7 @@ function lenses(site, projects, rel) {
 
 function story(item, rel) {
   if (item.scatter) return `<div class="row scatter">
-    ${item.scatter.map((pc, i) => `<img class="scatter__piece" src="${rel}${esc(pc.src)}" alt="${plain(pc.alt)}" loading="lazy" style="--x:${pc.x}%;--y:${pc.y}%;--w:${pc.w}%;--r:${pc.r}deg;--d:${i * -2.3}s">`).join('\n    ')}
+    ${item.scatter.map((pc, i) => `<img class="scatter__piece" src="${rel}${up}${esc(pc.src)}" alt="${plain(pc.alt)}" loading="lazy" style="--x:${pc.x}%;--y:${pc.y}%;--w:${pc.w}%;--r:${pc.r}deg;--d:${i * -2.3}s">`).join('\n    ')}
     ${item.caption ? `<p class="small mute scatter__caption">${t(item.caption)}</p>` : ''}
   </div>`;
   if (item.drawing) {
@@ -658,14 +704,14 @@ function story(item, rel) {
 // A product line-up: every variant in a row over a big pale word, specs underneath.
 // Arrows scroll the row when it does not fit (phones).
 function showcase(sc, rel) {
-  return `<section class="row show" aria-label="Colourways" data-show>
+  return `<section class="row show" aria-label="${L('Colourways')}" data-show>
     <p class="show__word" aria-hidden="true">${esc(sc.word)}</p>
     <div class="show__stage">
-    <button class="show__arrow show__arrow--prev" type="button" aria-label="Previous">←</button>
+    <button class="show__arrow show__arrow--prev" type="button" aria-label="${L('Previous')}">←</button>
     <ul class="show__items">
-      ${sc.items.map((it) => `<li class="show__item"><img src="${rel}${esc(it.src)}" alt="${plain(`${it.name} ${sc.sub.toLowerCase()}`)}" loading="lazy"><p class="show__name">${esc(it.name)}</p></li>`).join('\n      ')}
+      ${sc.items.map((it) => `<li class="show__item"><img src="${rel}${up}${esc(it.src)}" alt="${plain(`${it.name} ${sc.sub.toLowerCase()}`)}" loading="lazy"><p class="show__name">${esc(it.name)}</p></li>`).join('\n      ')}
     </ul>
-    <button class="show__arrow show__arrow--next" type="button" aria-label="Next">→</button>
+    <button class="show__arrow show__arrow--next" type="button" aria-label="${L('Next')}">→</button>
     </div>
     <dl class="show__specs">
       ${sc.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${t(v)}</dd></div>`).join('')}
@@ -675,8 +721,8 @@ function showcase(sc, rel) {
 
 // The same cup cycling through every colourway, next to the project title. CSS only.
 function cycle(sc, rel) {
-  return `<div class="cycle" style="--n:${sc.items.length}" role="img" aria-label="${plain(`The cup in ${sc.items.length} colourways`)}">
-      ${sc.items.map((it, i) => `<figure class="cycle__item" style="--i:${i}" aria-hidden="true"><img src="${rel}${esc(it.src)}" alt=""></figure>`).join('')}
+  return `<div class="cycle" style="--n:${sc.items.length}" role="img" aria-label="${plain(L('The cup in {n} colourways').replace('{n}', sc.items.length))}">
+      ${sc.items.map((it, i) => `<figure class="cycle__item" style="--i:${i}" aria-hidden="true"><img src="${rel}${up}${esc(it.src)}" alt=""></figure>`).join('')}
     </div>`;
 }
 
@@ -740,10 +786,10 @@ const SHOW_JS = `(function () {
 function project(site, p, index, next) {
   const rel = '../../';
   const facts = [
-    ['Context', p.context],
-    ['Type', p.kind],
-    ['Year', p.year],
-    ['Area', tags(site, p)],
+    [L('Context'), p.context],
+    [L('Type'), p.kind],
+    [L('Year'), p.year],
+    [L('Area'), tags(site, p)],
     ...p.facts,
   ];
   return `
@@ -765,7 +811,7 @@ function project(site, p, index, next) {
   ${p.process ? process(p.process) : ''}
   ${p.story.map((item) => story(item, rel)).join('\n  ')}
   ${next && next !== p ? `<a class="row next" href="${rel}work/${next.slug}/index.html">
-    <span class="small mute">Next project</span>
+    <span class="small mute">${L('Next project')}</span>
     <span class="display next__title">${esc(next.title)}</span>
   </a>` : ''}
 </article>`;
@@ -773,8 +819,8 @@ function project(site, p, index, next) {
 
 // How the idea came together: four numbered steps (insight, research, concept, development).
 function process(steps) {
-  return `<section class="row process" aria-label="How it came together">
-    <p class="small mute process__label">How it came together</p>
+  return `<section class="row process" aria-label="${L('How it came together')}">
+    <p class="small mute process__label">${L('How it came together')}</p>
     <ol class="process__steps">
       ${steps.map(([k, v], i) => `<li class="process__step"><span class="small mute">${pad(i + 1)}</span><h2 class="process__title">${esc(k)}</h2><p class="small process__text">${t(v)}</p></li>`).join('\n      ')}
     </ol>
@@ -809,29 +855,29 @@ function cvPage(site, projects) {
     <div class="cvx__body">${inner}</div>
   </section>`;
   // Tools and languages side by side, one short column each.
-  const toolsBand = `<div class="tband">${cv.skills.map((g) => `<div class="tband__col"><p class="mono mute">${t(g.title)}</p><ul>${String(g.text).replace(/\.$/, '').replace(/ for research.*$/, '').replace(/\(([^)]*)\)/, (m, inner) => ', ' + inner).split(/,\s*/).filter((x) => x && !/Creative Suite/.test(x)).map((x) => `<li>${t(x.trim())}</li>`).join('')}</ul></div>`).join('')}
-    <div class="tband__col"><p class="mono mute">Languages</p><ul>${cv.languages.map(([k, v]) => `<li>${t(k)} <span class="mute">${t(v)}</span></li>`).join('')}</ul></div></div>`;
+  const toolsBand = `<div class="tband">${cv.skills.map((g) => `<div class="tband__col"><p class="mono mute">${t(g.title)}</p><ul>${String(g.text).replace(/\.$/, '').replace(/ (for|para|per) .*$/, '').replace(/\(([^)]*)\)/, (m, inner) => ', ' + inner).split(/,\s*/).filter((x) => x && !/Creative Suite/.test(x)).map((x) => `<li>${t(x.trim())}</li>`).join('')}</ul></div>`).join('')}
+    <div class="tband__col"><p class="mono mute">${L('Languages')}</p><ul>${cv.languages.map(([k, v]) => `<li>${t(k)} <span class="mute">${t(v)}</span></li>`).join('')}</ul></div></div>`;
   const lensList = `<ul class="cvx__list">${site.services.map((sv) => {
     const count = projects.filter((p) => p.categories.includes(sv.tag)).length;
-    return `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(sv.title)}</span>${count ? `<br><a class="cvx__mute cvx__link" href="../projects/index.html#${sv.tag}">See projects ↗</a>` : ''}</p><p class="cvx__text">${t(sv.text)}</p></li>`;
+    return `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(sv.title)}</span>${count ? `<br><a class="cvx__mute cvx__link" href="../projects/index.html#${sv.tag}">${L('See projects')} ↗</a>` : ''}</p><p class="cvx__text">${t(sv.text)}</p></li>`;
   }).join('')}</ul>`;
   return `
 <section class="row ab">
-  ${ab.photo ? `<img class="ab__photo" src="../${esc(ab.photo.src)}" alt="${plain(ab.photo.alt)}" width="800" height="800">` : ''}
+  ${ab.photo ? `<img class="ab__photo" src="../${up}${esc(ab.photo.src)}" alt="${plain(ab.photo.alt)}" width="800" height="800">` : ''}
   <div class="ab__block">
-    <h1 class="ab__title">About me</h1>
+    <h1 class="ab__title">${L('About me')}</h1>
     <p class="ab__hello">${t(ab.hello)}<br>${t(ab.tagline)}</p>
     ${ab.paragraphs.length > 1 ? ab.paragraphs.slice(0, -1).map((p) => `<p class="ab__text">${t(p)}</p>`).join('') : ''}
     <p class="ab__aside">${t(ab.paragraphs.at(-1))}</p>
-    <p class="ab__next"><a href="#path" data-scramble>[How I got here ↓]</a></p>
+    <p class="ab__next"><a href="#path" data-scramble>${L('[How I got here ↓]')}</a></p>
   </div>
 </section>
 ${ruler(site.path, projects, '../')}
 <div class="cvx">
-  ${block(1, 'Experience', 'experience', `<ol class="cvx__list">${cv.experience.map(entry).join('')}</ol>`)}
-  ${block(2, 'Tools & languages', 'tools', toolsBand)}
-  ${block(3, 'Education', 'education', `<ol class="cvx__list">${cv.education.map(entry).join('')}</ol>`)}
-  ${block(4, 'What I do', 'lenses', lensList)}
+  ${block(1, L('Experience'), 'experience', `<ol class="cvx__list">${cv.experience.map(entry).join('')}</ol>`)}
+  ${block(2, L('Tools & languages'), 'tools', toolsBand)}
+  ${block(3, L('Education'), 'education', `<ol class="cvx__list">${cv.education.map(entry).join('')}</ol>`)}
+  ${block(4, L('What I do'), 'lenses', lensList)}
 </div>`;
 }
 
@@ -848,7 +894,7 @@ function workList(site, projects, rel) {
       <span class="small mute">${live(p) ? '' : '<span class="soon">Soon</span> · '}${esc(tags(site, p))}</span>
     `;
         return live(p)
-          ? `<a class="table__row" role="listitem" href="${rel}work/${p.slug}/index.html"${img ? ` data-preview="${rel}${esc(img)}"` : ''}>${inner}</a>`
+          ? `<a class="table__row" role="listitem" href="${rel}work/${p.slug}/index.html"${img ? ` data-preview="${rel}${up}${esc(img)}"` : ''}>${inner}</a>`
           : `<div class="table__row is-soon" role="listitem">${inner}</div>`;
       })
       .join('\n    ')}
@@ -865,7 +911,7 @@ function contactButtons(contact, rel) {
   return [
     contact.email && `<a class="pill" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`,
     contact.linkedin && `<a class="pill" href="${esc(contact.linkedin)}" target="_blank" rel="noopener">Visit my LinkedIn <span aria-hidden="true">↗</span></a>`,
-    contact.cv && `<a class="pill" href="${rel}${esc(contact.cv)}" download>Download CV <span aria-hidden="true">↓</span></a>`,
+    contact.cv && `<a class="pill" href="${rel}${up}${esc(contact.cv)}" download>Download CV <span aria-hidden="true">↓</span></a>`,
   ].filter(Boolean);
 }
 
@@ -876,12 +922,12 @@ function contactPage(site) {
   return `
 <section class="row cpage">
   <div class="cpage__body">
-    <p class="cpage__label">${photo ? `<img class="cpage__photo" src="../${esc(photo.src)}" alt="${plain(photo.alt)}" width="80" height="80">` : ''}Contact</p>
+    <p class="cpage__label">${photo ? `<img class="cpage__photo" src="../${up}${esc(photo.src)}" alt="${plain(photo.alt)}" width="80" height="80">` : ''}${L('Contact')}</p>
     <h1 class="cpage__title">${t(contact.title).replace(/\.$/, '<span class="accent">.</span>')}</h1>
     <a class="cpage__mail" href="mailto:${esc(contact.email)}"><span>${esc(contact.email)}</span><span class="cpage__arrow" aria-hidden="true">→</span></a>
     <div class="cpage__links">
       ${contact.linkedin ? `<a class="cbtn" href="${esc(contact.linkedin)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>` : ''}
-      ${contact.cv ? `<a class="cbtn cbtn--pen" href="../${esc(contact.cv)}" download><span aria-hidden="true">↓</span>Download CV</a>` : ''}
+      ${contact.cv ? `<a class="cbtn cbtn--pen" href="../${up}${esc(contact.cv)}" download><span aria-hidden="true">↓</span>${L('Download CV')}</a>` : ''}
     </div>
     <p class="small mute cpage__where"><svg class="pin" viewBox="0 0 24 30" aria-hidden="true" focusable="false"><path d="M12.4 27.6c-1.2-2.3-7.9-9.1-8.5-14.6C3.3 7.4 7.2 3 12.1 2.6c5.1-.4 8.6 3.6 8.3 8.7-.4 5.8-6.6 12.4-8 16.3z"/><path d="M12.6 7.9c-2.1-.3-3.6 1.5-3.4 3.3.2 1.9 2 3 3.7 2.6 1.6-.4 2.5-2 2.2-3.5-.3-1.4-1.3-2.3-2.5-2.4z"/></svg>${t(site.location)}</p>
   </div>
@@ -896,19 +942,19 @@ function projectsPage(site, projects) {
     const tag = live(p) ? 'a' : 'div';
     return `<${tag} class="pcard pcard--${CARD_SIZES[i % 4]}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="../work/${p.slug}/index.html"` : ''} data-tags="${p.categories.join(' ')}">
       <span class="pcard__media${pic && pic.cutout ? ' pcard__media--cutout' : ''}">${
-        pic ? `<img src="../${esc(pic.src)}" alt="" loading="lazy">` : `<span class="pcard__empty">${pad(i + 1)}</span>`
+        pic ? `<img src="../${up}${esc(pic.src)}" alt="" loading="lazy">` : `<span class="pcard__empty">${pad(i + 1)}</span>`
       }</span>
-      <span class="pcard__meta"><span class="pcard__title">${esc(p.title)}</span><span class="small mute">${live(p) ? '' : '<span class="soon">Soon</span> · '}${esc(tags(site, p))}${year ? ` · ${esc(year)}` : ''}</span></span>
+      <span class="pcard__meta"><span class="pcard__title">${esc(p.title)}</span><span class="small mute">${live(p) ? '' : `<span class="soon">${L('Soon')}</span> · `}${esc(tags(site, p))}${year ? ` · ${esc(year)}` : ''}</span></span>
     </${tag}>`;
   };
   return `
 <section class="xp">
   <div class="row xp__head">
-    <h1 class="page__title">Projects</h1>
-    <p class="xp__intro small mute">Campaign thinking, product thinking and social content: what I made, and how I got there.</p>
+    <h1 class="page__title">${L('Projects')}</h1>
+    <p class="xp__intro small mute">${L('Campaign thinking, product thinking and social content: what I made, and how I got there.')}</p>
   </div>
-  <div class="row filters" role="group" aria-label="Filter by area" data-filters>
-    <button type="button" class="filter is-on" data-filter="all">All</button>
+  <div class="row filters" role="group" aria-label="${L('Filter by area')}" data-filters>
+    <button type="button" class="filter is-on" data-filter="all">${L('All')}</button>
     ${used.map((c) => `<button type="button" class="filter" data-filter="${c.tag}">${esc(c.label)}</button>`).join('')}
   </div>
   <div class="pgrid">
@@ -974,24 +1020,37 @@ async function build() {
     await writeFile(join(out, path), html);
   };
 
-  await write('index.html', layout({ site, rel: '', title: `${site.name} · ${site.role}`, description: site.hero.statement, body: home(site, projects) }));
-  await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Campaign thinking, product thinking and social content projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
-  await write('contact/index.html', layout({ site, rel: '../', title: `Contact · ${site.name}`, description: "Let's talk.", page: 'contact', body: contactPage(site) }));
+  const pages = projects.filter(live);
+  for (const l of LANGS) {
+    lang = l;
+    up = l.dir ? '../' : '';
+    const i18n = l.code === 'en' ? {} : await load(join(root, `content/i18n/${l.code}.js`));
+    dict = i18n.text || {};
+    same = new Set(i18n.same || []);
+    await buildLanguage(l, translate(site), projects.map((p) => ({ ...translate(p), ready: p.ready })), write);
+  }
+
+  console.log(`Built ${pages.length + 5} pages in ${LANGS.length} languages into dist/${draft ? '' : ` (${projects.length - pages.length} projects marked Soon, not published yet)`}`);
+  if (missing.size) console.log(`\n${missing.size} texts still in English on the translated pages (add them to content/i18n/):\n  - ${[...missing].join('\n  - ')}`);
+  if (open.size) console.log(`\n${open.size} placeholders left to fill:\n  - ${[...open].join('\n  - ')}`);
+}
+
+// One language's pages, written under its folder (nothing for English, es/ and ca/ for the others).
+async function buildLanguage(l, site, projects, write) {
+  const at = (path, html) => write(l.dir + path, html);
+  const page = (path, opts) => at(path, layout({ site, path, ...opts }));
+  await page('index.html', { rel: '', title: `${site.name} · ${site.role}`, description: site.hero.statement, body: home(site, projects) });
+  await page('projects/index.html', { rel: '../', title: `${L('Projects')} · ${site.name}`, description: L('Campaign thinking, product thinking and social content projects by Júlia Betancourt.'), page: 'projects', body: projectsPage(site, projects) });
+  await page('contact/index.html', { rel: '../', title: `${L('Contact')} · ${site.name}`, description: site.contact.title, page: 'contact', body: contactPage(site) });
   // Experience now lives inside About; the old address forwards there.
-  await write('experience/index.html', `<!doctype html><meta charset="utf-8"><title>Experience · ${esc(site.name)}</title><meta http-equiv="refresh" content="0; url=../about/index.html#experience"><link rel="canonical" href="../about/index.html#experience"><a href="../about/index.html#experience">Experience</a>\n`);
-  await write('about/index.html', layout({ site, rel: '../', title: `About · ${site.name}`, description: site.about.tagline, page: 'about', body: cvPage(site, projects) }));
+  await at('experience/index.html', `<!doctype html><meta charset="utf-8"><title>${esc(L('Experience'))} · ${esc(site.name)}</title><meta http-equiv="refresh" content="0; url=../about/index.html#experience"><link rel="canonical" href="../about/index.html#experience"><a href="../about/index.html#experience">${esc(L('Experience'))}</a>\n`);
+  await page('about/index.html', { rel: '../', title: `${L('About')} · ${site.name}`, description: site.about.tagline, page: 'about', body: cvPage(site, projects) });
   const pages = projects.filter(live);
   for (const [i, p] of projects.entries()) {
     if (!live(p)) continue;
     const next = pages[(pages.indexOf(p) + 1) % pages.length];
-    await write(
-      `work/${p.slug}/index.html`,
-      layout({ site, rel: '../../', title: `${p.title} · ${site.name}`, description: p.line, page: 'projects', body: project(site, p, i, next) }),
-    );
+    await page(`work/${p.slug}/index.html`, { rel: '../../', title: `${p.title} · ${site.name}`, description: p.line, page: 'projects', body: project(site, p, i, next) });
   }
-
-  console.log(`Built ${pages.length + 5} pages into dist/${draft ? '' : ` (${projects.length - pages.length} projects marked Soon, not published yet)`}`);
-  if (open.size) console.log(`\n${open.size} placeholders left to fill:\n  - ${[...open].join('\n  - ')}`);
 }
 
 build().catch((e) => {
