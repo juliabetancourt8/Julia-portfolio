@@ -50,15 +50,6 @@ export default {
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'family-likeness', caption: 'Cup, saucer and spoon, drawn from the renders. Reconstructed.' },
     { text: '[[One or two sentences: what the three pieces share that makes them a family.]]' },
-    // Loose pieces floating over the grid, as if the set had been dropped.
-    {
-      scatter: [
-        { src: 'images/family-likeness/set-perspective-black.webp', alt: 'The black cup on its square steel saucer with the spoon resting in its slot, seen from above', x: 36, y: 12, w: 27, r: -4 },
-        { src: 'images/family-likeness/spoons-pair.webp', alt: 'Two spoons, one with a pastel green tip and one with a pink tip', x: 70, y: 20, w: 16, r: 10 },
-        { src: 'images/family-likeness/cup-red-fallen.webp', alt: 'The red cup lying on its side, showing its rounded steel base', x: 12, y: 46, w: 15, r: -14 },
-      ],
-      caption: 'Cup, saucer and spoon. The spoon rests in its own slot on the saucer.',
-    },
     { image: { src: 'images/family-likeness/set-render-cutout.webp', alt: 'Render of the cup, spoon and plate set in every colourway, next to a SMEG coffee machine', ratio: '1000/569', cutout: true }, caption: 'The whole family next to the SMEG coffee machine.', size: 'full' },
     { image: { src: 'images/family-likeness/moodboard.jpg', alt: 'Moodboard: the appliance curve, the seven colourways with hex codes, mirror and satin steel, the gloss colour band, a form study of the saucer and the cup profile, and render details of the base and spoon', ratio: '16/9' }, caption: 'Moodboard: colours, materials, form and details. Reconstructed from the renders.', size: 'full' },
   ],
