@@ -785,3 +785,6 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 .loader__meta { font-family: var(--mono); font-size: var(--t-small); line-height: 1.5; letter-spacing: 0.02em; text-transform: uppercase; }
 .loader__meta .scramble-glyph { background: var(--bg); color: var(--pen); }
 html.is-loading body { overflow: hidden; }
+
+/* The portrait uses the same edit and colour as the CV photo: shown in colour, no grey filter. */
+.about__photo { filter: none; }
