@@ -85,7 +85,7 @@ function layout({ site, rel, title, description, body, page }) {
 <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png">
 </head>
 <body${draft ? ' class="is-draft"' : ''}>
-${page ? '' : `<script>${LOADER_JS.replace('%NAME%', esc(site.name.toUpperCase())).replace('%ROLE%', esc(site.role.toUpperCase()))}</script>`}
+${`<script>${LOADER_JS.replace('%NAME%', esc(site.name.toUpperCase())).replace('%ROLE%', esc(site.role.toUpperCase()))}</script>`}
 <div class="page">
 ${nav(rel, site, page)}
 <main>
@@ -100,6 +100,7 @@ ${body.includes('data-preview') ? `<script>${PREVIEW_JS}</script>` : ''}
 ${body.includes('data-filters') ? `<script>${FILTER_JS}</script>` : ''}
 <script>${VIEW_JS}</script>
 <script>${CLOCK_JS}</script>
+${body.includes('data-name') ? `<script>${NAME_JS}</script>` : ''}
 <script>${SCRAMBLE_JS}</script>
 <script>${TOP_JS}</script>
 </body>
@@ -261,12 +262,12 @@ function timeline(path, endNote, projects, rel, label = '') {
   </div>`;
 }
 
-// Opening screen, home page only, once per visit: a counter runs [0%] to [100%]
-// on the blue, with the name typed underneath, then the screen lifts.
-// Skipped with reduced motion. Injected right after <body> so nothing flashes.
+// Opening screen: whenever someone enters the site, a counter runs [0%] to [100%]
+// on the blue, with the name typed underneath, then the screen lifts (fades with
+// reduced motion). Injected right after <body> so nothing flashes.
 const LOADER_JS = `(function () {
-  try { if (sessionStorage.getItem('jb-loaded')) return; } catch (e) {}
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Plays whenever someone arrives from outside the site; moving between pages does not replay it.
+  try { if (document.referrer && new URL(document.referrer).host === location.host && location.host) return; } catch (e) {}
   var root = document.documentElement;
   root.classList.add('is-loading');
   var el = document.createElement('div');
@@ -284,7 +285,6 @@ const LOADER_JS = `(function () {
     num.textContent = n;
     if (n >= 100 || Date.now() - start > 6000) {
       num.textContent = 100;
-      try { sessionStorage.setItem('jb-loaded', '1'); } catch (e) {}
       setTimeout(function () {
         el.classList.add('is-done');
         root.classList.remove('is-loading');
@@ -294,6 +294,32 @@ const LOADER_JS = `(function () {
     }
     setTimeout(tick, 70 + Math.random() * 90);
   })();
+})();`;
+
+// The big name reacts to the pointer: letters near it swell in weight and width
+// (Archivo is a variable font), then ease back. Mouse only, off with reduced motion.
+const NAME_JS = `(function () {
+  var name = document.querySelector('[data-name]');
+  if (!name || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var chars = [].slice.call(name.querySelectorAll('.hero__ch')).map(function (el) { return { el: el, v: 0, t: 0 }; });
+  var px = -9999, py = -9999, raf = 0;
+  function measure() { chars.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.x = r.left + r.width / 2; c.y = r.top + r.height / 2; }); }
+  function loop() {
+    var moving = false, R = name.getBoundingClientRect().height * 0.42;
+    chars.forEach(function (c) {
+      var d = Math.hypot(px - c.x, py - c.y);
+      c.t = Math.max(0, 1 - d / R);
+      c.v += (c.t - c.v) * 0.12;
+      if (Math.abs(c.t - c.v) > 0.002) moving = true;
+      c.el.style.fontWeight = Math.round(400 + c.v * 420);
+      c.el.style.fontStretch = (100 + c.v * 18) + '%';
+    });
+    raf = moving ? requestAnimationFrame(loop) : 0;
+  }
+  name.addEventListener('pointerenter', measure);
+  addEventListener('scroll', function () { px = py = -9999; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+  name.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+  name.addEventListener('pointerleave', function () { px = py = -9999; if (!raf) raf = requestAnimationFrame(loop); });
 })();`;
 
 // Barcelona time next to the name in the top bar, updated every 20 seconds.
@@ -435,16 +461,20 @@ function home(site, projects) {
 
   return `
 <section class="hero" aria-label="Intro">
-  <div class="row hero__row">
-    <p class="small hero__note">${t(site.role)}</p>
-    <h1 class="hero__line hero__line--1">${esc(l1)}</h1>
-    <p class="small hero__note hero__note--end"><svg class="pin" viewBox="0 0 24 30" aria-hidden="true" focusable="false"><path d="M12.4 27.6c-1.2-2.3-7.9-9.1-8.5-14.6C3.3 7.4 7.2 3 12.1 2.6c5.1-.4 8.6 3.6 8.3 8.7-.4 5.8-6.6 12.4-8 16.3z"/><path d="M12.6 7.9c-2.1-.3-3.6 1.5-3.4 3.3.2 1.9 2 3 3.7 2.6 1.6-.4 2.5-2 2.2-3.5-.3-1.4-1.3-2.3-2.5-2.4z"/></svg>${t(site.location)}</p>
-  </div>
-  <div class="row hero__row">
-    <p class="hero__line hero__line--2" aria-hidden="true">${esc(l2)}</p>
+  <div class="row hero__main">
+    <div class="hero__block">
+      <h1 class="hero__name" data-name aria-label="${esc(l1)} ${esc(l2)}"><span class="hero__word" aria-hidden="true">${[...l1].map((c) => `<span class="hero__ch">${esc(c)}</span>`).join('')}</span><span class="hero__word" aria-hidden="true">${[...l2].map((c) => `<span class="hero__ch">${esc(c)}</span>`).join('')}</span></h1>
+      <p class="hero__role">${t(site.role)}<br>Based in ${t(site.location)}</p>
+      <p class="hero__year">Portfolio_${new Date().getFullYear()}</p>
+    </div>
   </div>
   <div class="row hero__foot">
     <p class="scroll-cue"><a href="#about" data-scramble>[Scroll to explore]</a></p>
+    <ul class="hero__links">
+      ${contact.linkedin ? `<li><a href="${esc(contact.linkedin)}" target="_blank" rel="noopener" data-scramble>LinkedIn</a> <span aria-hidden="true">↗</span></li>` : ''}
+      ${contact.cv ? `<li><a href="${esc(contact.cv)}" download data-scramble>CV</a> <span aria-hidden="true">↓</span></li>` : ''}
+      ${contact.email ? `<li><a href="mailto:${esc(contact.email)}" data-scramble>Email</a> <span aria-hidden="true">↗</span></li>` : ''}
+    </ul>
   </div>
 </section>
 
