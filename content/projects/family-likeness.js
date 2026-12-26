@@ -60,6 +60,6 @@ export default {
       caption: 'Cup, saucer and spoon. The spoon rests in its own slot on the saucer.',
     },
     { image: { src: 'images/family-likeness/set-render-cutout.webp', alt: 'Render of the cup, spoon and plate set in every colourway, next to a SMEG coffee machine', ratio: '1000/569', cutout: true }, caption: 'The whole family next to the SMEG coffee machine.', size: 'full' },
-    { image: { src: null, alt: '', ratio: '16/9', note: 'Reference board: SMEG forms, colours, details' }, caption: 'Starting point: the SMEG brand universe.', size: 'wide' },
+    { image: { src: 'images/family-likeness/moodboard.jpg', alt: 'Moodboard: the appliance curve, the seven colourways with hex codes, mirror and satin steel, the gloss colour band, a form study of the saucer and the cup profile, and render details of the base and spoon', ratio: '16/9' }, caption: 'Moodboard: colours, materials, form and details. Reconstructed from the renders.', size: 'full' },
   ],
 };
