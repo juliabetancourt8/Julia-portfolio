@@ -54,9 +54,10 @@ export default {
   // `projects` lists the project pages made there (by slug); they replace the stop's text.
   // `link` adds a single "View project" link under the stop's picture instead. `tag` is a small hand-drawn stamp; `note` a hand-written
   // aside with an arrow. `pathEnd` is the note at the end of the line.
+  // `from`/`to` (year-month) place each stop on the ruler; `lane` is its row: study, intern or work.
   path: [
     {
-      when: '2020–2024',
+      when: '2020–2024', from: '2020-09', to: '2024-06', lane: 'study',
       place: 'La Llotja (ESDAP)',
       role: 'Degree in Product Design · Barcelona',
       learned: 'Training in form, colour and material. Packaging became my focus, where product, brand and people meet.',
@@ -66,21 +67,21 @@ export default {
       ],
     },
     {
-      when: 'Feb–Jul 2023',
+      when: 'Feb–Jul 2023', from: '2023-02', to: '2023-07', lane: 'intern',
       place: 'Moodka Studio',
       role: 'Design intern · Sant Cugat',
       learned: 'Rebranding a brand, and where I learned to start with research: brand and competitor analysis before any campaign idea.',
       tag: 'rebranding',
     },
     {
-      when: 'Dec 2023–Apr 2024',
+      when: 'Dec 2023–Apr 2024', from: '2023-12', to: '2024-04', lane: 'intern',
       place: 'Totparquet.cat',
       role: 'Materials advisor, intern · Barcelona',
       learned: 'Advising customers on materials and types of parquet for each problem, and looking after the look of the website.',
       tag: 'wood & materials',
     },
     {
-      when: '2024',
+      when: '2024', at: '2024-06', lane: 'study', // a point at the end of the degree: only the year is known
       place: 'Final degree project',
       role: 'Academic project · Barcelona',
       learned: 'Family Likeness: cup, spoon and plate drawn from the SMEG universe. Not commissioned by SMEG.',
@@ -88,7 +89,7 @@ export default {
       projects: ['family-likeness'],
     },
     {
-      when: 'May 2024–Oct 2025',
+      when: 'May 2024–Oct 2025', from: '2024-05', to: '2025-10', lane: 'work',
       place: 'Fedrigoni Self-Adhesives',
       role: 'Marketing & communication · Girona',
       learned: 'Telling a technical product in a creative way: product content, newsletters and trade fair materials about papers, textures and adhesives.',
@@ -96,7 +97,7 @@ export default {
       projects: ['paper-weight'],
     },
     {
-      when: 'Oct 2025–now',
+      when: 'Oct 2025–now', from: '2025-10', to: null, lane: 'work', // to: null = still there
       place: 'Natulim',
       role: 'Product team',
       learned: 'From the brief to the shelf: product development, packaging, claims and in-store communication.',

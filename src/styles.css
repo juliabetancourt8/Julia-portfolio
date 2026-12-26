@@ -27,10 +27,10 @@
   --ink: #111111;
   --mute: #9b9b9b;
   --line: #e2e0da;
-  --rule: rgba(63, 79, 120, 0.22); /* the fine dashed column lines, a blue tint */
+  --rule: rgba(39, 71, 201, 0.2); /* the fine dashed column lines, a blue tint */
   --hover: #efede7;
   --paper: #eeece6; /* soft background behind the CV cards */
-  --pen: #3f4f78; /* blue accent, the same as the CV: the JB mark, the current timeline stop, the full stop of "Let's talk.", buttons and hover underlines */
+  --pen: #2747c9; /* cobalt accent (Júlia chose it 2026-12-26; the CV uses the same): the JB mark, the current timeline stop, the full stop of "Let's talk.", buttons and hover underlines */
   --gutter: 24px;
   --cols: 12;
   --line-every: calc(100% / 6); /* a vertical rule every two columns */
@@ -869,3 +869,103 @@ html.is-loading body { overflow: hidden; }
 .cvx__points, .cvx__text { font-size: 14px; }
 .cvx__list:not(.cvx__list--tight) > .cvx__item { padding-top: 18px; border-top: 1px solid var(--line); }
 .cvx__list { gap: 24px; }
+
+/* ---------- How I got here: the ruler ----------
+   Built by ruler() and RULER_JS. One tick per month; bars are the real length of each stage. */
+.rl { padding-block: 100px 40px; scroll-margin-top: 56px; }
+.rl__head { align-items: baseline; padding-bottom: 36px; }
+.rl__head .section__label { grid-column: 1 / 7; font-size: var(--t-small); }
+.rl__hint { grid-column: 7 / 13; font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; color: var(--mute); }
+.rl__scroll { overflow-x: auto; scrollbar-width: none; padding-inline: var(--pad); }
+.rl__scroll::-webkit-scrollbar { display: none; }
+.rl__inner {
+  display: grid; grid-template-columns: calc(100% / 6 - var(--pad)) 1fr;
+  grid-template-rows: 58px repeat(3, 44px); row-gap: 14px; min-width: 820px; padding-top: 22px;
+}
+.rl__axis { grid-column: 2; grid-row: 1; position: relative; border-bottom: 1px solid var(--ink); }
+.rl__axis::after { content: ''; position: absolute; left: var(--now, 100%); right: 0; bottom: -1px; border-bottom: 1px dashed var(--mute); background: var(--bg); height: 1px; }
+.rl__tick { position: absolute; bottom: 0; width: 1px; background: var(--ink); }
+.rl__tick--y { height: 22px; }
+.rl__tick--h { height: 12px; }
+.rl__tick--m { height: 6px; background: #bdbab3; }
+.rl__tick.is-future { background: #d6d3cc; }
+.rl__year { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--mono); font-size: var(--t-small); letter-spacing: 0.02em; }
+.rl__overlay { grid-column: 2; grid-row: 1 / -1; position: relative; pointer-events: none; z-index: 2; }
+.rl__today { position: absolute; top: 18px; bottom: 0; width: 1px; background: var(--pen); z-index: 2; pointer-events: none; }
+.rl__today span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; color: var(--bg); background: var(--pen); padding: 1px 5px; white-space: nowrap; }
+.rl__today::after { content: ''; position: absolute; left: -3px; top: 38px; width: 7px; height: 7px; border-radius: 50%; background: var(--pen); }
+.rl__next { position: absolute; top: calc(58px + 2 * 58px + 13px); font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; color: var(--mute); white-space: nowrap; transform: translateX(-100%) translateX(-14px); display: none; }
+.rl__lane-label { grid-column: 1; align-self: center; font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; color: var(--mute); }
+.rl__lane { grid-column: 2; position: relative; }
+.rl__lane::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
+
+.rl__bar {
+  position: absolute; top: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  font: inherit; font-size: var(--t-body); letter-spacing: -0.01em; text-align: left; white-space: nowrap; overflow: hidden;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--ink); cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.rl__n { font-family: var(--mono); font-size: var(--t-small); color: var(--mute); transition: color 0.25s; }
+.rl__bar:hover, .rl__bar.is-on { background: var(--pen); border-color: var(--pen); color: var(--bg); }
+.rl__bar:hover .rl__n, .rl__bar.is-on .rl__n { color: rgba(255, 255, 255, 0.7); }
+.rl__bar:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+/* Too short for its name: number only, the name floats above when chosen. */
+.rl__bar.is-narrow { justify-content: center; padding: 0; overflow: visible; }
+.rl__bar.is-narrow .rl__name { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; color: var(--pen); background: var(--bg); padding: 0 4px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.rl__bar.is-narrow:hover .rl__name, .rl__bar.is-narrow.is-on .rl__name { opacity: 1; }
+/* The degree project: a round mark at the end of the degree. */
+.rl__bar--point { width: 44px; margin-left: -22px; padding: 0; justify-content: center; border-radius: 50%; overflow: visible; z-index: 1; }
+.rl__bar--point .rl__name { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; color: var(--pen); background: var(--bg); padding: 0 4px; white-space: nowrap; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.rl__bar--point:hover .rl__name, .rl__bar--point.is-on .rl__name { opacity: 1; }
+/* Still there: the bar has no end, it fades into today. */
+.rl__bar--now { border-right: 0; }
+.rl__bar--now::after { content: ''; position: absolute; right: 0; top: -1px; bottom: -1px; width: 48px; background: linear-gradient(to right, rgba(247, 246, 242, 0), var(--bg)); transition: background 0.25s; }
+.rl__bar--now:hover::after, .rl__bar--now.is-on::after { background: linear-gradient(to right, rgba(39, 71, 201, 0), var(--pen)); }
+
+/* Arrival: the scale draws from left to right, then the bars grow in order. */
+.rl.is-js .rl__axis { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(0.6, 0, 0.2, 1); }
+.rl.is-js .rl__bar { transform: scaleX(0); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1) calc(0.5s + var(--k, 0) * 0.14s), background 0.25s, color 0.25s, border-color 0.25s; }
+.rl.is-js .rl__bar--point { transform: scale(0); transform-origin: center; }
+.rl.is-js .rl__today { opacity: 0; transition: opacity 0.6s 1.6s; }
+.rl.is-js.is-in .rl__axis { clip-path: inset(0 0 0 0); }
+.rl.is-js.is-in .rl__bar { transform: none; }
+.rl.is-js.is-in .rl__today { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rl.is-js .rl__axis, .rl.is-js .rl__bar, .rl.is-js .rl__today { transition: none; } }
+
+/* The chosen stage, under the ruler. */
+.rl__cards { display: grid; padding-inline: var(--pad); margin-top: 56px; }
+.rl__card {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start;
+  padding: 26px 0 0; border-top: 1px solid var(--ink);
+}
+.rl.is-js .rl__card { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s, visibility 0s 0.35s; }
+.rl.is-js .rl__card.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s, transform 0.35s; }
+.rl:not(.is-js) .rl__card + .rl__card { margin-top: 40px; }
+.rl__num { grid-column: 1 / 3; font-size: var(--t-head); color: var(--pen); font-variant-numeric: tabular-nums; }
+.rl__meta { grid-column: 3 / 7; padding-right: 24px; }
+.rl__place { margin-top: 10px; font-size: clamp(30px, 3vw, 44px); font-weight: 400; letter-spacing: -0.04em; line-height: 1; }
+.rl__role { margin-top: 12px; }
+.rl__text { grid-column: 7 / 10; padding-right: 24px; color: #4a4a4a; }
+.rl__links { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
+.rl__links a:hover { color: var(--pen); }
+.rl__img { grid-column: 10 / 13; height: 230px; display: flex; align-items: flex-start; justify-content: flex-end; margin: 0; }
+.rl__img img { max-height: 230px; width: auto; max-width: 100%; object-fit: contain; }
+.mono { font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; }
+
+@media (max-width: 760px) {
+  .rl { padding-top: 64px; }
+  .rl__head .section__label { grid-column: 1 / 3; }
+  .rl__hint { grid-column: 3 / 5; text-align: right; }
+  .rl__hint::after { content: ' · drag'; }
+  .rl__inner { grid-template-columns: 0 1fr; min-width: 820px; }
+  .rl__lane-label { visibility: hidden; }
+  .rl__card { row-gap: 14px; }
+  .rl__num { grid-column: 1 / 2; }
+  .rl__meta { grid-column: 2 / 5; padding: 0; }
+  .rl__text, .rl__img { grid-column: 1 / -1; padding: 0; }
+  .rl__img { height: 180px; justify-content: flex-start; }
+  .rl__img img { max-height: 180px; }
+}
+
+.rl__axis .rl__year--first { transform: none; }
+@media (max-width: 760px) { .rl__hint::after { content: none; } .rl__hint { font-size: 0; } .rl__hint::before { content: '[Drag · tap a stage]'; font-size: var(--t-small); } }

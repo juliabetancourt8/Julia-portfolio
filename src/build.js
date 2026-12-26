@@ -95,6 +95,7 @@ ${footer(site, rel)}
 </div>
 ${body.includes('data-slider') ? `<script>${SLIDER_JS}</script>` : ''}
 ${body.includes('data-tl') ? `<script>${LINE_JS}</script>` : ''}
+${body.includes('data-ruler') ? `<script>${RULER_JS}</script>` : ''}
 ${body.includes('data-show') ? `<script>${SHOW_JS}</script>` : ''}
 ${body.includes('data-preview') ? `<script>${PREVIEW_JS}</script>` : ''}
 ${body.includes('data-filters') ? `<script>${FILTER_JS}</script>` : ''}
@@ -458,6 +459,111 @@ const LINE_JS = `(function () {
   setup();
 })();`;
 
+
+// "How I got here" as a ruler: the years are a scale in months and each stage
+// is a bar of its real length, on three rows (study, internships, work).
+// The bars are placed by RULER_JS so "today" is always the visitor's today;
+// without JavaScript the stages show as a plain list of cards.
+const LANES = [['study', 'Study'], ['intern', 'Internships'], ['work', 'Work']];
+function ruler(path, projects, rel) {
+  const stops = path.map((s, i) => ({ ...s, i }));
+  const card = (s) => {
+    const [role, ...where] = String(s.role).split(' · ');
+    const links = (s.projects || []).map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean)
+      .map((p) => live(p) ? `<a href="${rel}work/${p.slug}/index.html">${esc(p.title)} ↗</a>` : `<span class="mute">${esc(p.title)} · Soon</span>`);
+    const linked = s.link && projects.find((p) => s.link.includes(`/${p.slug}/`));
+    if (s.link && (!linked || live(linked))) links.push(`<a href="${rel}${esc(s.link)}">View project ↗</a>`);
+    else if (linked) links.push(`<span class="mute">${esc(linked.title)} · Soon</span>`);
+    const img = (s.images || [])[0];
+    return `<article class="rl__card${s.i === stops.length - 1 ? ' is-on' : ''}" data-i="${s.i}" id="stage-${s.i + 1}">
+      <p class="rl__num">${pad(s.i + 1)}</p>
+      <div class="rl__meta">
+        <p class="mono mute">${t(s.when).replace(/–/g, '/')}</p>
+        <h3 class="rl__place">${t(s.place)}</h3>
+        <p class="mono rl__role">${t(role)}${where.length ? `<br><span class="mute">${t(where.join(' · '))}</span>` : ''}</p>
+      </div>
+      <div class="rl__text">
+        <p>${t(s.learned)}</p>
+        ${links.length ? `<p class="mono rl__links">${links.join('')}</p>` : ''}
+      </div>
+      ${img ? `<figure class="rl__img"><img src="${rel}${esc(img.src)}" alt="${plain(img.alt)}" loading="lazy"></figure>` : '<div class="rl__img"></div>'}
+    </article>`;
+  };
+  const bar = (s) => `<button type="button" class="rl__bar${s.at ? ' rl__bar--point' : ''}${s.to === null ? ' rl__bar--now' : ''}${s.i === stops.length - 1 ? ' is-on' : ''}" data-i="${s.i}" ${s.at ? `data-at="${s.at}"` : `data-from="${s.from}" data-to="${s.to ?? ''}"`} aria-controls="stage-${s.i + 1}" aria-label="${plain(s.place)}, ${plain(s.when)}"><span class="rl__n">${pad(s.i + 1)}</span><span class="rl__name">${t(s.place)}</span></button>`;
+  return `<section class="rl" id="path" data-ruler>
+  <div class="row rl__head">
+    <p class="section__label">How I got here</p>
+    <p class="rl__hint">[Hover or tap a stage]</p>
+  </div>
+  <div class="rl__scroll">
+    <div class="rl__inner">
+      <div class="rl__axis" aria-hidden="true"></div>
+      <div class="rl__overlay" aria-hidden="true"></div>
+      ${LANES.map(([key, label], n) => `<p class="rl__lane-label" style="grid-row:${n + 2}">${label}</p>
+      <div class="rl__lane" data-lane="${key}" style="grid-row:${n + 2}">${stops.filter((s) => s.lane === key).map(bar).join('')}</div>`).join('\n      ')}
+    </div>
+  </div>
+  <div class="rl__cards">
+    ${stops.map(card).join('\n    ')}
+  </div>
+</section>`;
+}
+
+const RULER_JS = `(function () {
+  var root = document.querySelector('[data-ruler]');
+  if (!root) return;
+  root.classList.add('is-js');
+  var inner = root.querySelector('.rl__inner'), axis = root.querySelector('.rl__axis');
+  var bars = [].slice.call(root.querySelectorAll('.rl__bar')), cards = [].slice.call(root.querySelectorAll('.rl__card'));
+  var now = new Date(), nowM = now.getFullYear() * 12 + now.getMonth();
+  var ym = function (s) { var p = s.split('-'); return +p[0] * 12 + (+p[1] - 1); };
+  var first = Math.min.apply(null, bars.map(function (b) { return ym(b.dataset.from || b.dataset.at); }));
+  var start = Math.floor(first / 12) * 12, end = nowM + 7;
+  var x = function (m) { return (m - start) / (end - start) * 100; };
+  // the scale: a tick per month, taller at each half year and year, numbered at each year
+  var html = '';
+  for (var m = start; m <= end; m++) {
+    var mo = m % 12, cls = mo === 0 ? 'y' : mo === 6 ? 'h' : 'm';
+    html += '<span class="rl__tick rl__tick--' + cls + (m > nowM ? ' is-future' : '') + '" style="left:' + x(m) + '%"></span>';
+    if (mo === 0 && Math.abs(m - nowM) > 2) html += '<span class="rl__year' + (m === start ? ' rl__year--first' : '') + '" style="left:' + x(m) + '%">' + (m / 12) + '</span>';
+  }
+  axis.innerHTML = html;
+  root.querySelector('.rl__overlay').innerHTML = '<span class="rl__today" style="left:' + x(nowM + 0.5) + '%"><span>Today</span></span>';
+  axis.style.setProperty('--now', x(nowM + 0.5) + '%');
+  bars.forEach(function (b, k) {
+    b.style.setProperty('--k', k);
+    if (b.dataset.at) { b.style.left = x(ym(b.dataset.at) + 0.5) + '%'; return; }
+    var a = ym(b.dataset.from), e = b.dataset.to ? ym(b.dataset.to) + 1 : nowM + 0.5;
+    b.style.left = x(a) + '%'; b.style.width = (x(e) - x(a)) + '%';
+  });
+  function fit() {
+    bars.forEach(function (b) {
+      if (b.classList.contains('rl__bar--point')) return;
+      var name = b.querySelector('.rl__name');
+      b.classList.remove('is-narrow');
+      if (name.scrollWidth + 52 > b.clientWidth) b.classList.add('is-narrow');
+    });
+  }
+  function pick(i) {
+    bars.forEach(function (b) { var on = +b.dataset.i === i; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    cards.forEach(function (c) { c.classList.toggle('is-on', +c.dataset.i === i); });
+  }
+  bars.forEach(function (b) {
+    b.addEventListener('mouseenter', function () { pick(+b.dataset.i); });
+    b.addEventListener('focus', function () { pick(+b.dataset.i); });
+    b.addEventListener('click', function () { pick(+b.dataset.i); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); var n = bars.filter(function (o) { return +o.dataset.i === Math.max(0, Math.min(bars.length - 1, +b.dataset.i + d)); })[0]; if (n) n.focus();
+    });
+  });
+  addEventListener('resize', fit); fit();
+  var sc = root.querySelector('.rl__scroll'); sc.scrollLeft = sc.scrollWidth;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('is-in'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { root.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(inner);
+})();`;
+
 // ---------- pages ----------
 
 function home(site, projects) {
@@ -698,9 +804,7 @@ function cvPage(site, projects) {
     <p class="ab__next"><a href="#path" data-scramble>[How I got here ↓]</a></p>
   </div>
 </section>
-<section class="ab__path" id="path">
-  ${timeline(site.path, site.pathEnd, projects, '../', 'How I got here')}
-</section>
+${ruler(site.path, projects, '../')}
 <div class="cvx">
   ${block(1, 'Experience', 'experience', `<ol class="cvx__list">${cv.experience.map(entry).join('')}</ol>`)}
   ${block(2, 'Education', 'education', `<ol class="cvx__list">${cv.education.map(entry).join('')}</ol>`)}
