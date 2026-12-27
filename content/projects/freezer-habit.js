@@ -54,6 +54,6 @@ export default {
       { image: { src: 'images/freezer-habit/render-scale.jpg', alt: 'A smooth, faceless clay figure the size of a young child holding the pack in one hand, to show its size', ratio: '4/5' }, caption: 'Scale: the pack in a child’s hand. Stylised figure, about 1.1 m tall.', col: '8 / 13', row: '1 / 3' },
       { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs, one showing the printed front and one the back, where the Danonino dino’s face is pressed into the plastic in relief', ratio: '2400/1500' }, caption: 'Front and back: the dino’s face in relief, like on the pot.', col: '2 / 8', row: '2' },
     ] },
-    { image: { src: 'images/freezer-habit/moodboard.jpg', alt: 'Moodboard: the original pack, the palette with hex codes, gloss lid, matte body and frost swatches, a form study from square to flat seal, the freeze, open and push-up sequence, and details of the 3D study', ratio: '16/9' }, caption: 'Moodboard: palette, materials, form and use. Reconstructed. Updated 3D study in Blender based on the original pack design; academic project, not a Danone product.', size: 'full' },
+    { image: { src: 'images/freezer-habit/use-steps.jpg', alt: 'How it is used in three steps: freeze the pack upright, open the lid, push from the bottom so the ice cream rises', ratio: '24/13' }, caption: 'How it is used: freeze, open, push up. Updated 3D study in Blender based on the original pack design; academic project, not a Danone product.', size: 'full' },
   ],
 };
