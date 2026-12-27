@@ -1008,3 +1008,29 @@ html.is-loading body { overflow: hidden; }
   .collage__item { grid-column: span 2; grid-row: auto; margin-top: 0; }
   .collage__item--half { grid-column: span 1; }
 }
+
+/* ---------- views: the pack from every side, cut out over the grid ---------- */
+.story__views { padding-block: 40px 24px; }
+.views { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gutter); }
+.views__item { flex: var(--w) 1 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.views__item img { width: 100%; height: auto; display: block; }
+.views__item figcaption, .spec__list { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pen); }
+.views__k { font-weight: 500; }
+.views__caption { grid-column: 1 / -1; margin-top: 18px; }
+/* ---------- spec: exploded render beside a numbered parts list ---------- */
+.story__spec { padding-block: 40px; align-items: center; }
+.spec__img { grid-column: 2 / 7; margin: 0; display: flex; justify-content: center; }
+.spec__img img { width: auto; max-width: 100%; max-height: 620px; display: block; }
+.spec__list { grid-column: 7 / 12; }
+.spec__title { margin: 0 0 18px; }
+.spec__list ol { list-style: none; margin: 0; padding: 0; }
+.spec__list li { display: grid; grid-template-columns: 52px 1fr; column-gap: 8px; padding: 12px 0; border-top: 1px dashed var(--rule); }
+.spec__n { font-weight: 500; grid-row: span 2; }
+.spec__v { text-transform: none; font-family: 'Archivo', sans-serif; letter-spacing: 0; color: var(--ink); font-size: 14px; margin-top: 4px; }
+.spec__sw { list-style: none; padding: 0; margin: 24px 0 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.spec__sw span { display: block; aspect-ratio: 1; margin-bottom: 8px; border: 1px solid var(--rule); }
+@media (max-width: 760px) {
+  .views { flex-wrap: wrap; justify-content: center; }
+  .views__item { flex: 0 0 28%; }
+  .spec__img, .spec__list { grid-column: 1 / -1; }
+}

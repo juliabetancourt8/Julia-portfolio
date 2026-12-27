@@ -650,6 +650,13 @@ function story(item, rel) {
     const svg = readFileSync(join(root, 'content', 'drawings', `${item.drawing}.svg`), 'utf8');
     return `<div class="row story__drawing"><figure class="drawing-figure" data-drawing>${svg}${item.caption ? `<figcaption>${t(item.caption)}</figcaption>` : ''}</figure></div>`;
   }
+  if (item.views) return `<div class="row story__views"><div class="views">${item.views.map((v) =>
+    `<figure class="views__item" style="--w:${v.w || 1}"><img src="${rel}${esc(v.src)}" alt="${plain(v.alt)}" loading="lazy"><figcaption><span class="views__k">${esc(v.key)}</span> ${esc(v.label)}</figcaption></figure>`).join('')}</div>${item.caption ? `<p class="small mute views__caption">${t(item.caption)}</p>` : ''}</div>`;
+  if (item.spec) return `<div class="row story__spec"><figure class="spec__img"><img src="${rel}${esc(item.spec.image.src)}" alt="${plain(item.spec.image.alt)}" loading="lazy"></figure><div class="spec__list">
+    ${item.spec.title ? `<p class="spec__title">${esc(item.spec.title)}</p>` : ''}
+    <ol>${item.spec.items.map(([k, v], i) => `<li><span class="spec__n">[${String(i + 1).padStart(2, '0')}]</span><span class="spec__k">${esc(k)}</span><span class="spec__v">${t(v)}</span></li>`).join('')}</ol>
+    ${item.spec.swatches ? `<ul class="spec__sw">${item.spec.swatches.map((c) => `<li><span style="background:${esc(c.hex)}"></span>${esc(c.name)}<br>${esc(c.hex)}</li>`).join('')}</ul>` : ''}
+    ${item.caption ? `<p class="small mute">${t(item.caption)}</p>` : ''}</div></div>`;
   if (item.collage) return `<div class="row story__collage"><div class="collage">${item.collage.map((c) =>
     `<div class="collage__item${c.half ? ' collage__item--half' : ''}" style="--col:${c.col};${c.row ? `--row:${c.row};` : ''}${c.drop ? `--drop:${c.drop};` : ''}">${figure(c.image, rel, { caption: c.caption })}</div>`).join('')}</div></div>`;
   if (item.text) return `<div class="row story__text"><p>${t(item.text)}</p></div>`;
