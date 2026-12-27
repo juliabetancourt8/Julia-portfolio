@@ -11,7 +11,7 @@ export default {
   notice: 'Academic, conceptual project. Not commissioned, produced or endorsed by SMEG.',
   approval: null,
   facts: [
-    ['My part', 'Concept, form, colour and material, renders [[confirm it was an individual project]]'],
+    ['My part', 'Concept, form, colour and material, renders'],
     ['Material', 'Steel'],
   ],
   preview: 'images/family-likeness/cup-red.webp',
@@ -40,7 +40,6 @@ export default {
   },
   // How the idea came together: shown as four numbered steps on the project page.
   process: [
-    ['Insight', '[[What you noticed first: why tableware that belongs with the coffee machine?]]'],
     ['Research', 'The SMEG brand universe: its forms, colours and small details.'],
     ['Concept', 'One visual language shared by three small objects, so they read as one family.'],
     ['Development', 'Form, colour and material decided together: steel, seven colourways, renders of the whole set.'],
@@ -49,7 +48,6 @@ export default {
     { image: { src: 'images/family-likeness/spoons.webp', alt: 'The spoon in seven colourways: black, cream, pastel blue, green, pink, red and white', ratio: '1389/558', cutout: true }, caption: 'The spoon in all seven colourways.', size: 'full' },
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'family-likeness', caption: 'Cup, saucer and spoon, drawn from the renders. Reconstructed.' },
-    { text: '[[One or two sentences: what the three pieces share that makes them a family.]]' },
     { image: { src: 'images/family-likeness/set-render-cutout.webp', alt: 'Render of the cup, spoon and plate set in every colourway, next to a SMEG coffee machine', ratio: '1000/569', cutout: true }, caption: 'The whole family next to the SMEG coffee machine.', size: 'full' },
     { image: { src: 'images/family-likeness/moodboard.jpg', alt: 'Moodboard: the appliance curve, the seven colourways with hex codes, mirror and satin steel, the gloss colour band, a form study of the saucer and the cup profile, and render details of the base and spoon', ratio: '16/9' }, caption: 'Moodboard: colours, materials, form and details. Reconstructed from the renders.', size: 'full' },
   ],

@@ -557,13 +557,13 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 
 .process { padding-block: 56px 40px; row-gap: 18px; }
 .process__label { grid-column: 1 / -1; }
-.process__steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; }
+.process__steps { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 0; }
 .process__step { display: flex; flex-direction: column; gap: 10px; padding: 14px var(--pad) 18px; border-top: 1px solid var(--ink); }
 .process__step + .process__step { margin-left: var(--gutter); }
 .process__title { font-size: var(--t-head); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 .process__text { max-width: 32ch; }
 @media (max-width: 760px) {
-  .process__steps { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .process__steps { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 24px; }
   .process__step + .process__step { margin-left: 0; }
   .process__step:nth-child(even) { margin-left: var(--gutter); }
   .services__note { grid-column: 1 / -1; padding-top: 12px; }

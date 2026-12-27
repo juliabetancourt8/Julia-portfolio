@@ -756,7 +756,7 @@ function project(site, p, index, next) {
   <div class="row project__intro">
     <p class="project__line">${t(p.line)}</p>
     <dl class="facts small">
-      ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${t(v)}</dd></div>`).join('')}
+      ${facts.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${t(v)}</dd></div>`).join('')}
     </dl>
   </div>
   ${p.notice ? `<p class="row small notice">${t(p.notice)}</p>` : ''}
@@ -959,7 +959,9 @@ async function build() {
   const dir = join(root, 'content/projects');
   const files = (await readdir(dir)).filter((f) => f.endsWith('.js') && !f.startsWith('_'));
   const projects = (await Promise.all(files.map((f) => load(join(dir, f))))).sort((a, b) => a.order - b.order);
-  for (const p of projects) p.ready = !/\[\[/.test(JSON.stringify(p));
+  // Look only inside text values: JSON.stringify of nested arrays also contains "[[".
+  const hasPlaceholder = (v) => typeof v === 'string' ? v.includes('[[') : v && typeof v === 'object' ? Object.values(v).some(hasPlaceholder) : false;
+  for (const p of projects) p.ready = !hasPlaceholder(p);
   for (const p of projects)
     for (const tag of p.categories)
       if (!site.categories.some((c) => c.tag === tag)) throw new Error(`Project "${p.slug}" uses unknown category "${tag}"`);
