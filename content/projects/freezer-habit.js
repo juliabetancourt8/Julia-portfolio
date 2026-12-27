@@ -12,8 +12,8 @@ export default {
   facts: [
     ['Stage', 'Concept and renders'],
   ],
-  preview: 'images/path/danonino-frozen.webp',
-  card: { src: 'images/path/danonino-frozen.webp', cutout: true },
+  preview: 'images/freezer-habit/card.webp',
+  card: { src: 'images/freezer-habit/card.webp', cutout: true },
   coverSize: 'inset',
   cover: { src: 'images/freezer-habit/render-pack.jpg', alt: 'Render of the push-up pack floating on a pale blue background: square pink lid, tapered white body with pink and yellow drips, banana and strawberry, refréscate con Danone, current Danone logo', ratio: '4/5', note: 'Updated 3D study, built in Blender from the original design' },
   // How the idea came together: shown as four numbered steps on the project page.
