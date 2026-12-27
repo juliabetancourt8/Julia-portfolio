@@ -58,7 +58,7 @@ function figure(img, rel, { caption, cls = '' } = {}) {
     ? `<img src="${rel}${esc(img.src)}" alt="${plain(img.alt)}" loading="lazy">`
     : `<div class="figure__ph">${draft ? `<span>${esc(img.note || 'Image')}</span>` : ''}</div>`;
   const sample = img.sample ? `<span class="figure__sample">Sample image</span>` : '';
-  return `<figure class="figure ${cls}${img.cutout ? ' figure--cutout' : ''}"><div class="figure__frame" style="aspect-ratio:${ratio}">${media}${sample}</div>${
+  return `<figure class="figure ${cls}${img.cutout ? ' figure--cutout' : ''}${img.bare ? ' figure--bare' : ''}"><div class="figure__frame" style="aspect-ratio:${ratio}">${media}${sample}</div>${
     caption ? `<figcaption>${t(caption)}</figcaption>` : ''
   }</figure>`;
 }

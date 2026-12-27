@@ -1034,3 +1034,7 @@ html.is-loading body { overflow: hidden; }
   .views__item { flex: 0 0 28%; }
   .spec__img, .spec__list { grid-column: 1 / -1; }
 }
+
+/* sheet drawn straight on the page grid (transparent image, no frame colour) */
+.figure--bare .figure__frame { background: none; }
+.figure--bare .figure__frame img { object-fit: contain; }
