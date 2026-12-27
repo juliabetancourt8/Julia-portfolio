@@ -26,7 +26,8 @@ export default {
     ['Development', 'A tall, tapered push-up pack in pink and white, shown in renders.'],
   ],
   story: [
-    { image: { src: 'images/path/danonino-packaging.webp', alt: 'Two renders of the Danonino push-up pack, pink lid and dripping pink and yellow graphics', ratio: '425/302', cutout: true }, caption: 'The pack from two angles. [[Higher-resolution renders would help here.]]', size: 'inset' },
+    { image: { src: 'images/freezer-habit/render-lid.jpg', alt: 'The push-up pack tilted towards the camera, showing the pink lid with Danonino, fresa y plátano and 300 g, and the drips running down from it', ratio: '2400/1500' }, caption: 'Updated 3D study: the lid from above.', size: 'full' },
+    { image: { src: 'images/freezer-habit/render-scale.jpg', alt: 'A smooth, faceless clay figure the size of a young child holding the pack in one hand, to show its size', ratio: '4/5' }, caption: 'Scale study: the pack in a child’s hand. Stylised figure, about 1.1 m tall.', size: 'inset' },
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'freezer-habit', caption: 'The pack from the front and side, and the lid from above. Reconstructed.' },
     { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs side by side, turned at different angles, with the printed lid visible on the left one', ratio: '2400/1500' }, caption: 'Updated 3D study in Blender, based on the original pack design: drips from the lid, cleaner front, current Danone logo. Academic project, not a Danone product.', size: 'full' },
