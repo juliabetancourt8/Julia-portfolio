@@ -28,7 +28,7 @@ export default {
     { views: [
       { src: 'images/freezer-habit/view-front.webp', key: 'A', label: 'Front', alt: 'The pack from the front: drips, strawberry and banana, refréscate con Danone' },
       { src: 'images/freezer-habit/view-side.webp', key: 'B', label: 'Side', alt: 'The pack from the side, showing the taper' },
-      { src: 'images/freezer-habit/view-back.webp', key: 'C', label: 'Back', alt: 'The back of the pack, strawberry and banana in relief on the fluted body' },
+      { src: 'images/freezer-habit/view-back.webp', key: 'C', label: 'Back', alt: 'The back of the pack: the Danonino dino’s face in relief on the fluted body, no colour' },
       { src: 'images/freezer-habit/view-top.webp', key: 'D', label: 'Top', alt: 'The square pink lid from above: Danonino, fresa y plátano, 300 g', w: 1.15 },
     ], caption: 'The pack from every side. 3D study.' },
     { spec: {
@@ -39,7 +39,7 @@ export default {
         ['Body', 'Tapered: wide under the lid, narrow at the base for a child’s hand.'],
         ['Flutes', 'Vertical ribs all round, like the petit suisse pot.'],
         ['Front', 'Drips running down from the lid, strawberry and banana, refréscate con Danone.'],
-        ['Back', 'No print: the strawberry and banana in relief.'],
+        ['Back', 'No print: the Danonino dino’s face in relief, like on the petit suisse pot.'],
         ['Use', 'Freeze, open, push up from the base.'],
       ],
       swatches: [
@@ -52,7 +52,7 @@ export default {
     { collage: [
       { image: { src: 'images/freezer-habit/render-lid.jpg', alt: 'The push-up pack tilted towards the camera, showing the pink lid with Danonino, fresa y plátano and 300 g', ratio: '2400/1500' }, caption: 'The lid from above.', col: '1 / 8', row: '1' },
       { image: { src: 'images/freezer-habit/render-detail.jpg', alt: 'Close-up of the pack: drips running down from the lid over the fluted body, banana and strawberry, refréscate con Danone', ratio: '960/1200' }, caption: 'Drips from the lid, flutes like the petit suisse pot.', col: '8 / 13', row: '1 / 3' },
-      { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs, one showing the printed front and one the back, where the strawberry and banana are pressed into the plastic in relief', ratio: '2400/1500' }, caption: 'Front and back: strawberry and banana in relief.', col: '2 / 8', row: '2' },
+      { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs, one showing the printed front and one the back, where the Danonino dino’s face is pressed into the plastic in relief', ratio: '2400/1500' }, caption: 'Front and back: the dino’s face in relief, like on the pot.', col: '2 / 8', row: '2' },
     ] },
     { image: { src: 'images/freezer-habit/moodboard.jpg', alt: 'Moodboard: the original pack, the palette with hex codes, gloss lid, matte body and frost swatches, a form study from square to flat seal, the freeze, open and push-up sequence, and details of the 3D study', ratio: '16/9' }, caption: 'Moodboard: palette, materials, form and use. Reconstructed. Updated 3D study in Blender based on the original pack design; academic project, not a Danone product.', size: 'full' },
   ],
