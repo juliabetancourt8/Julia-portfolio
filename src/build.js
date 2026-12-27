@@ -650,6 +650,8 @@ function story(item, rel) {
     const svg = readFileSync(join(root, 'content', 'drawings', `${item.drawing}.svg`), 'utf8');
     return `<div class="row story__drawing"><figure class="drawing-figure" data-drawing>${svg}${item.caption ? `<figcaption>${t(item.caption)}</figcaption>` : ''}</figure></div>`;
   }
+  if (item.collage) return `<div class="row story__collage"><div class="collage">${item.collage.map((c) =>
+    `<div class="collage__item${c.half ? ' collage__item--half' : ''}" style="--col:${c.col};${c.row ? `--row:${c.row};` : ''}${c.drop ? `--drop:${c.drop};` : ''}">${figure(c.image, rel, { caption: c.caption })}</div>`).join('')}</div></div>`;
   if (item.text) return `<div class="row story__text"><p>${t(item.text)}</p></div>`;
   if (item.pair) return `<div class="row story__pair">${item.pair.map((img) => figure(img, rel, { caption: img.caption })).join('')}</div>`;
   return `<div class="row story__img story__img--${item.size || 'wide'}">${figure(item.image, rel, { caption: item.caption })}</div>`;

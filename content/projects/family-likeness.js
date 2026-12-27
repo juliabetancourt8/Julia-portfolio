@@ -45,10 +45,12 @@ export default {
     ['Development', 'Form, colour and material decided together: steel, seven colourways, renders of the whole set.'],
   ],
   story: [
-    { image: { src: 'images/family-likeness/spoons.webp', alt: 'The spoon in seven colourways: black, cream, pastel blue, green, pink, red and white', ratio: '1389/558', cutout: true }, caption: 'The spoon in all seven colourways.', size: 'full' },
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'family-likeness', caption: 'Cup, saucer and spoon, drawn from the renders. Reconstructed.' },
-    { image: { src: 'images/family-likeness/set-render-cutout.webp', alt: 'Render of the cup, spoon and plate set in every colourway, next to a SMEG coffee machine', ratio: '1000/569', cutout: true }, caption: 'The whole family next to the SMEG coffee machine.', size: 'full' },
+    { collage: [
+      { image: { src: 'images/family-likeness/set-render-cutout.webp', alt: 'Render of the cup, spoon and plate set in every colourway, next to a SMEG coffee machine', ratio: '1000/569', cutout: true }, caption: 'The whole family next to the SMEG coffee machine.', col: '1 / 9', row: '1' },
+      { image: { src: 'images/family-likeness/spoons.webp', alt: 'The spoon in seven colourways: black, cream, pastel blue, green, pink, red and white', ratio: '1389/558', cutout: true }, caption: 'The spoon in all seven colourways.', col: '5 / 13', row: '2' },
+    ] },
     { image: { src: 'images/family-likeness/moodboard.jpg', alt: 'Moodboard: the appliance curve, the seven colourways with hex codes, mirror and satin steel, the gloss colour band, a form study of the saucer and the cup profile, and render details of the base and spoon', ratio: '16/9' }, caption: 'Moodboard: colours, materials, form and details. Reconstructed from the renders.', size: 'full' },
   ],
 };

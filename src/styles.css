@@ -169,7 +169,7 @@ section[id], .tl { scroll-margin-top: 56px; }
 
 .about__top { padding-block: 120px 80px; justify-items: center; text-align: center; }
 .about__head { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; }
-.about__photo { width: clamp(150px, 17vw, 250px); height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); transition: filter 0.4s ease; }
+.about__photo { width: clamp(150px, 17vw, 250px); height: auto; aspect-ratio: 1; object-fit: cover; }
 .about__photo:hover { filter: none; }
 .about__title {
   position: relative;
@@ -518,8 +518,7 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 /* ---------- figures ---------- */
 
 .figure__frame { position: relative; overflow: hidden; background: var(--hover); }
-.figure__frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter 0.4s ease; }
-.figure:hover .figure__frame img { filter: none; }
+.figure__frame img { width: 100%; height: 100%; object-fit: cover; }
 .figure__ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; }
 .figure__ph span { font-size: var(--t-small); color: var(--mute); text-align: center; max-width: 28ch; }
 .figure__sample {
@@ -998,3 +997,14 @@ html.is-loading body { overflow: hidden; }
 .can-draw .is-drawn .drawing .dw-f { opacity: 1; transition-delay: 1.2s; }
 .can-draw .is-drawn .drawing .dw-k, .can-draw .is-drawn .drawing .dw-t { opacity: 1; transition-delay: 1.6s; }
 @media (max-width: 760px) { .drawing-figure { overflow-x: auto; } .drawing { min-width: 820px; } }
+
+/* ---------- collage: several pictures composed in one block (story item `collage`) ---------- */
+.story__collage { padding-block: 24px; }
+.collage { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: calc(var(--gutter) * 2); align-items: start; }
+.collage__item { grid-column: var(--col); grid-row: var(--row, auto); margin-top: var(--drop, 0); }
+.collage__item .figure__frame { background: #fff; }
+@media (max-width: 760px) {
+  .collage { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .collage__item { grid-column: span 2; grid-row: auto; margin-top: 0; }
+  .collage__item--half { grid-column: span 1; }
+}

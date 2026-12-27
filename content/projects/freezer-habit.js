@@ -23,11 +23,15 @@ export default {
     ['Development', 'A tall, tapered push-up pack in pink and white, shown in renders.'],
   ],
   story: [
-    { image: { src: 'images/freezer-habit/render-lid.jpg', alt: 'The push-up pack tilted towards the camera, showing the pink lid with Danonino, fresa y plátano and 300 g, and the drips running down from it', ratio: '2400/1500' }, caption: 'Updated 3D study: the lid from above.', size: 'full' },
-    { image: { src: 'images/freezer-habit/render-scale.jpg', alt: 'A smooth, faceless clay figure the size of a young child holding the pack in one hand, to show its size', ratio: '4/5' }, caption: 'Scale study: the pack in a child’s hand. Stylised figure, about 1.1 m tall.', size: 'inset' },
+    // Why the push-up: the petit suisse pot next to the new pack, with line drawings over the render.
+    { image: { src: 'images/freezer-habit/pot-to-push-up.jpg', alt: 'Four pink fluted petit suisse pots next to the push-up pack, with blue line drawings: a spoon in a pot, a dashed arrow with a snowflake to the push-up, a child’s hand gripping the narrow base, an arrow pushing up from below, and labels for the lid, flutes and taper', ratio: '2400/1500' }, caption: 'Why this shape: from a pot eaten with a spoon to a push-up a child holds in one hand. Generic pots, sketches over the render. Reconstructed.', size: 'full' },
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'freezer-habit', caption: 'The pack from the front and side, and the lid from above. Reconstructed.' },
-    { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs side by side, turned at different angles, with the printed lid visible on the left one', ratio: '2400/1500' }, caption: 'Updated 3D study in Blender, based on the original pack design: drips from the lid, cleaner front, current Danone logo. Academic project, not a Danone product.', size: 'full' },
-    { image: { src: 'images/freezer-habit/moodboard.jpg', alt: 'Moodboard: the original pack, the palette with hex codes, gloss lid, matte body and frost swatches, a form study from square to flat seal, the freeze, open and push-up sequence, and details of the 3D study', ratio: '16/9' }, caption: 'Moodboard: palette, materials, form and use. Reconstructed.', size: 'full' },
+    { collage: [
+      { image: { src: 'images/freezer-habit/render-lid.jpg', alt: 'The push-up pack tilted towards the camera, showing the pink lid with Danonino, fresa y plátano and 300 g', ratio: '2400/1500' }, caption: 'The lid from above.', col: '1 / 8', row: '1' },
+      { image: { src: 'images/freezer-habit/render-detail.jpg', alt: 'Close-up of the pack: drips running down from the lid over the fluted body, banana and strawberry, refréscate con Danone', ratio: '960/1200' }, caption: 'Drips from the lid, flutes like the petit suisse pot.', col: '8 / 13', row: '1 / 3' },
+      { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs, one showing the printed front and one the back, where the strawberry and banana are pressed into the plastic in relief', ratio: '2400/1500' }, caption: 'Front and back: strawberry and banana in relief.', col: '2 / 8', row: '2' },
+    ] },
+    { image: { src: 'images/freezer-habit/moodboard.jpg', alt: 'Moodboard: the original pack, the palette with hex codes, gloss lid, matte body and frost swatches, a form study from square to flat seal, the freeze, open and push-up sequence, and details of the 3D study', ratio: '16/9' }, caption: 'Moodboard: palette, materials, form and use. Reconstructed. Updated 3D study in Blender based on the original pack design; academic project, not a Danone product.', size: 'full' },
   ],
 };
