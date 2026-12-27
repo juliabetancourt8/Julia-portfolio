@@ -24,7 +24,7 @@ export default {
   ],
   story: [
     // Why the push-up: the petit suisse pot next to the new pack, with line drawings over the render.
-    { image: { src: 'images/freezer-habit/pot-to-push-up.jpg', alt: 'Four pink fluted petit suisse pots next to the push-up pack, with blue line drawings: a spoon in a pot, a dashed arrow with a snowflake to the push-up, a child’s hand gripping the narrow base, an arrow pushing up from below, and labels for the lid, flutes and taper', ratio: '2400/1500' }, caption: 'Why this shape: from a pot eaten with a spoon to a push-up a child holds in one hand. Generic pots, sketches over the render. Reconstructed.', size: 'full' },
+    { image: { src: 'images/freezer-habit/pot-to-push-up.jpg', alt: 'Four pink fluted petit suisse pots next to the push-up pack, with blue line drawings: a spoon in a pot, a dashed arrow with a snowflake to the push-up, an arrow pushing up from below, and labels for the lid, flutes and taper', ratio: '2400/1500' }, caption: 'Why this shape: from a pot eaten with a spoon to a push-up a child holds in one hand. Generic pots, sketches over the render. Reconstructed.', size: 'full' },
     { views: [
       { src: 'images/freezer-habit/view-front.webp', key: 'A', label: 'Front', alt: 'The pack from the front: drips, strawberry and banana, refréscate con Danone' },
       { src: 'images/freezer-habit/view-side.webp', key: 'B', label: 'Side', alt: 'The pack from the side, showing the taper' },
