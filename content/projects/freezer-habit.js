@@ -17,7 +17,7 @@ export default {
   coverSize: 'inset',
   cover: { src: 'images/freezer-habit/render-pack.jpg', alt: 'Render of the push-up pack floating on a pale blue background: square pink lid, tapered white body with pink and yellow drips, banana and strawberry, refréscate con Danone, current Danone logo', ratio: '4/5', note: 'Updated 3D study, built in Blender from the original design' },
   // Cut-out pack above the one-line description, and the four views first on the page (Júlia, 2026-12-28).
-  headImage: { src: 'images/freezer-habit/pack-cutout.png', alt: 'The push-up pack, cut out: pink Danonino lid, drips, strawberry and banana' },
+  headImage: { src: 'images/freezer-habit/pack-spin.webp', still: 'images/freezer-habit/pack-still.png', alt: 'The push-up pack turning slowly: pink Danonino lid, drips, strawberry and banana' },
   top:
   { views: [
       { src: 'images/freezer-habit/view-front.webp', key: 'A', label: 'Front', alt: 'The pack from the front: drips, strawberry and banana, refréscate con Danone' },

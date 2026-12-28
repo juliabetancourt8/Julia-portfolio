@@ -761,7 +761,7 @@ function project(site, p, index, next) {
     <p class="small mute project__num">${pad(index + 1)}</p>
     <h1 class="display project__title">${esc(p.title)}</h1>
     ${p.showcase ? `<div class="project__side">${cycle(p.showcase, rel)}<p class="small project__what">${t(p.what)}</p></div>`
-      : p.headImage ? `<div class="project__side"><img class="project__hero" src="${rel}${esc(p.headImage.src)}" alt="${plain(p.headImage.alt)}"><p class="small project__what">${t(p.what)}</p></div>`
+      : p.headImage ? `<div class="project__side"><picture class="project__hero">${p.headImage.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${rel}${esc(p.headImage.still)}">` : ''}<img src="${rel}${esc(p.headImage.src)}" alt="${plain(p.headImage.alt)}"></picture><p class="small project__what">${t(p.what)}</p></div>`
       : `<p class="small project__what">${t(p.what)}</p>`}
   </div>
   <div class="row project__intro">
