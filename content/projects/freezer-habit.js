@@ -35,12 +35,9 @@ export default {
   story: [
     // Why the push-up: the petit suisse pot next to the new pack, with line drawings over the render.
     { image: { src: 'images/freezer-habit/pot-to-push-up.jpg', alt: 'Four pink fluted petit suisse pots next to the push-up pack, with blue line drawings: a spoon in a pot, a dashed arrow with a snowflake to the push-up, an arrow pushing up from below, and labels for the lid, flutes and taper', ratio: '2400/1500' }, caption: 'Why this shape: from a pot eaten with a spoon to a push-up a child holds in one hand. Generic pots, sketches over the render. Reconstructed.', size: 'full' },
-    // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
-    { drawing: 'freezer-habit', caption: 'The pack from the front and side, and the lid from above. Reconstructed.' },
     { collage: [
-      { image: { src: 'images/freezer-habit/render-lid.jpg', alt: 'The push-up pack tilted towards the camera, showing the pink lid with Danonino, fresa y plátano and 300 g', ratio: '2400/1500' }, caption: 'The lid from above.', col: '1 / 8', row: '1' },
-      { image: { src: 'images/freezer-habit/render-scale.jpg', alt: 'A smooth, faceless clay figure the size of a young child holding the pack in one hand, to show its size', ratio: '4/5' }, caption: 'Scale: the pack in a child’s hand. Stylised figure, about 1.1 m tall.', col: '8 / 13', row: '1 / 3' },
-      { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs, one showing the printed front and one the back, where the Danonino dino’s face is pressed into the plastic in relief', ratio: '2400/1500' }, caption: 'Front and back: the dino’s face in relief, like on the pot.', col: '2 / 8', row: '2' },
+      { image: { src: 'images/freezer-habit/render-scale.jpg', alt: 'A smooth, faceless clay figure the size of a young child holding the pack in one hand, to show its size', ratio: '4/5' }, caption: 'Scale: the pack in a child’s hand. Stylised figure, about 1.1 m tall.', col: '8 / 13', row: '1' },
+      { image: { src: 'images/freezer-habit/render-pair.jpg', alt: 'Two push-up packs, one showing the printed front and one the back, where the Danonino dino’s face is pressed into the plastic in relief', ratio: '2400/1500' }, caption: 'Front and back: the dino’s face in relief, like on the pot.', col: '1 / 8', row: '1' },
     ] },
     { image: { src: 'images/freezer-habit/use-steps.webp', bare: true, alt: 'How it is used in three steps: freeze the pack upright, open the lid, push from the bottom so the ice cream rises', ratio: '24/13' }, caption: 'How it is used: freeze, open, push up. Updated 3D study in Blender based on the original pack design; academic project, not a Danone product.', size: 'full' },
   ],
