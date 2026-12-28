@@ -16,6 +16,15 @@ export default {
   card: { src: 'images/freezer-habit/card.webp', cutout: true },
   coverSize: 'inset',
   cover: { src: 'images/freezer-habit/render-pack.jpg', alt: 'Render of the push-up pack floating on a pale blue background: square pink lid, tapered white body with pink and yellow drips, banana and strawberry, refréscate con Danone, current Danone logo', ratio: '4/5', note: 'Updated 3D study, built in Blender from the original design' },
+  // Cut-out pack above the one-line description, and the four views first on the page (Júlia, 2026-12-28).
+  headImage: { src: 'images/freezer-habit/pack-cutout.png', alt: 'The push-up pack, cut out: pink Danonino lid, drips, strawberry and banana' },
+  top:
+  { views: [
+      { src: 'images/freezer-habit/view-front.webp', key: 'A', label: 'Front', alt: 'The pack from the front: drips, strawberry and banana, refréscate con Danone' },
+      { src: 'images/freezer-habit/view-side.webp', key: 'B', label: 'Side', alt: 'The pack from the side, showing the taper' },
+      { src: 'images/freezer-habit/view-back.webp', key: 'C', label: 'Back', alt: 'The back of the pack: the Danonino dino’s face in relief on the fluted body, no colour' },
+      { src: 'images/freezer-habit/view-top.webp', key: 'D', label: 'Top', alt: 'The square pink lid from above: Danonino, fresa y plátano, 300 g', w: 1.15 },
+    ], caption: 'The pack from every side. 3D study.' },
   // How the idea came together: shown as four numbered steps on the project page.
   process: [
     ['Insight', 'Lots of us froze our Danonino as kids and ate it like an ice lolly. The habit was already there.'],
@@ -25,12 +34,6 @@ export default {
   story: [
     // Why the push-up: the petit suisse pot next to the new pack, with line drawings over the render.
     { image: { src: 'images/freezer-habit/pot-to-push-up.jpg', alt: 'Four pink fluted petit suisse pots next to the push-up pack, with blue line drawings: a spoon in a pot, a dashed arrow with a snowflake to the push-up, an arrow pushing up from below, and labels for the lid, flutes and taper', ratio: '2400/1500' }, caption: 'Why this shape: from a pot eaten with a spoon to a push-up a child holds in one hand. Generic pots, sketches over the render. Reconstructed.', size: 'full' },
-    { views: [
-      { src: 'images/freezer-habit/view-front.webp', key: 'A', label: 'Front', alt: 'The pack from the front: drips, strawberry and banana, refréscate con Danone' },
-      { src: 'images/freezer-habit/view-side.webp', key: 'B', label: 'Side', alt: 'The pack from the side, showing the taper' },
-      { src: 'images/freezer-habit/view-back.webp', key: 'C', label: 'Back', alt: 'The back of the pack: the Danonino dino’s face in relief on the fluted body, no colour' },
-      { src: 'images/freezer-habit/view-top.webp', key: 'D', label: 'Top', alt: 'The square pink lid from above: Danonino, fresa y plátano, 300 g', w: 1.15 },
-    ], caption: 'The pack from every side. 3D study.' },
     { spec: {
       title: 'Exploded view',
       image: { src: 'images/freezer-habit/view-explode.webp', alt: 'The lid lifted off the pack, showing the open square top of the body' },

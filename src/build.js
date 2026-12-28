@@ -760,7 +760,9 @@ function project(site, p, index, next) {
   <div class="row project__head">
     <p class="small mute project__num">${pad(index + 1)}</p>
     <h1 class="display project__title">${esc(p.title)}</h1>
-    ${p.showcase ? `<div class="project__side">${cycle(p.showcase, rel)}<p class="small project__what">${t(p.what)}</p></div>` : `<p class="small project__what">${t(p.what)}</p>`}
+    ${p.showcase ? `<div class="project__side">${cycle(p.showcase, rel)}<p class="small project__what">${t(p.what)}</p></div>`
+      : p.headImage ? `<div class="project__side"><img class="project__hero" src="${rel}${esc(p.headImage.src)}" alt="${plain(p.headImage.alt)}"><p class="small project__what">${t(p.what)}</p></div>`
+      : `<p class="small project__what">${t(p.what)}</p>`}
   </div>
   <div class="row project__intro">
     <p class="project__line">${t(p.line)}</p>
@@ -770,7 +772,7 @@ function project(site, p, index, next) {
   </div>
   ${p.notice ? `<p class="row small notice">${t(p.notice)}</p>` : ''}
   ${draft && p.approval ? `<p class="row small draft-note">Draft note · ${esc(p.approval)}</p>` : ''}
-  ${p.showcase ? showcase(p.showcase, rel) : `<div class="row story__img story__img--${p.coverSize || 'full'}">${figure(p.cover, rel)}</div>`}
+  ${p.showcase ? showcase(p.showcase, rel) : p.top ? story(p.top, rel) : `<div class="row story__img story__img--${p.coverSize || 'full'}">${figure(p.cover, rel)}</div>`}
   ${p.process ? process(p.process) : ''}
   ${p.story.map((item) => story(item, rel)).join('\n  ')}
   ${next && next !== p ? `<a class="row next" href="${rel}work/${next.slug}/index.html">
