@@ -363,6 +363,10 @@ const SCRAMBLE_JS = `(function () {
     })();
   }
   window.jbScramble = run;
+  document.querySelectorAll('.hcard').forEach(function (c) {
+    var n = c.querySelector('[data-scramble-hover]');
+    if (n) c.addEventListener('mouseenter', function () { run(n); });
+  });
   var els = document.querySelectorAll('[data-scramble]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(function () { run(e.target); }, e.target.closest('.loader') ? 150 : document.documentElement.classList.contains('is-loading') ? 1900 : 200); } }); });
@@ -609,13 +613,23 @@ function home(site, projects) {
 }
 
 const homePic = (p) => p.card || (p.cover && p.cover.src && !p.cover.sample ? p.cover : null);
+// Home thumbnails: one size, two columns wide, scattered over the six column
+// pairs with gaps between them, a typed [001] above each.
+const HOME_SLOTS = [[1, 4], [3, 6], [2, 5]]; // column pair (1–6) per row, repeating
+function homeSlot(i) {
+  const per = HOME_SLOTS.map((r) => r.length);
+  let row = 0, k = i;
+  while (k >= per[row % per.length]) { k -= per[row % per.length]; row++; }
+  return { row: row + 1, col: (HOME_SLOTS[row % HOME_SLOTS.length][k] - 1) * 2 + 1 };
+}
 function homeCard(site, p, i) {
   const pic = homePic(p);
-  const year = /\[\[/.test(p.year || '') ? '' : p.year;
   const tag = live(p) ? 'a' : 'div';
-  return `<${tag} class="hcard hcard--${i % 3}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="work/${p.slug}/index.html"` : ''}>
+  const { row, col } = homeSlot(i);
+  return `<${tag} class="hcard${live(p) ? '' : ' is-soon'}" style="--col:${col};--row:${row}"${live(p) ? ` href="work/${p.slug}/index.html"` : ''}>
+      <span class="hcard__num">[${String(i + 1).padStart(3, '0')}]</span>
       <span class="hcard__media${pic.cutout ? ' hcard__media--cutout' : ''}"><img src="${esc(pic.src)}" alt="${plain(p.cover && p.cover.alt)}" loading="lazy"></span>
-      <span class="hcard__meta"><span class="hcard__num">${pad(i + 1)}</span><span class="hcard__title">${esc(p.title)}</span><span class="hcard__tags">${esc(tags(site, p))}${year ? ` · ${esc(year)}` : ''}</span></span>
+      <span class="hcard__name" data-scramble-hover>${esc(p.title)}_${live(p) ? esc(/\[\[/.test(p.year || '') || !p.year ? tags(site, p).split(', ')[0] : p.year) : 'Soon'}</span>
     </${tag}>`;
 }
 
