@@ -912,8 +912,8 @@ function contactPage(site) {
 </section>`;
 }
 
-// Projects page: the four areas (site.categories) as folders. Hovering a folder
-// lifts small pictures of its projects out of it; clicking opens the folder's page
+// Projects page: the four areas (site.categories) as a typographic index. Hovering a
+// row shows small pictures of its projects; clicking opens the area's page
 // (projects/<tag>/), which lists every project tagged with that area.
 const branchList = (site) => site.categories.map((c, n) => ({ ...c, n: n + 1, text: (site.services.find((s) => s.tag === c.tag) || {}).text || '' }));
 const inBranch = (projects, tag) => projects.filter((p) => p.categories.includes(tag));
@@ -932,28 +932,26 @@ function projectCard(p, i, rel) {
 }
 
 function projectsPage(site, projects) {
-  const folder = (b) => {
+  const row = (b) => {
     const list = inBranch(projects, b.tag);
-    const pics = list.map(cardPic).filter(Boolean).slice(0, 3);
-    return `<a class="fold" href="${b.tag}/index.html">
-      <span class="fold__box${pics.length ? '' : ' fold__box--empty'}" aria-hidden="true">
-        <span class="fold__back"></span>
-        ${pics.map((pic, k) => `<img class="fold__peek" src="../${esc(pic.src)}" alt="" loading="lazy" style="--k:${k};--of:${pics.length}">`).join('')}
-        <span class="fold__front"><span class="fold__label">${pad(b.n)}</span></span>
-      </span>
-      <span class="fold__meta"><span class="fold__name">${esc(b.label)}</span><span class="fold__count">(${pad(list.length)})</span></span>
-      <span class="small mute fold__text">${t(b.text)}</span>
+    const pics = list.map(cardPic).filter(Boolean).slice(0, 4);
+    return `<a class="row ix" href="${b.tag}/index.html">
+      <span class="ix__num">[${pad(b.n)}]</span>
+      <span class="ix__name">${esc(b.label)}</span>
+      <span class="small ix__text">${t(b.text)}</span>
+      <span class="ix__thumbs" aria-hidden="true">${pics.map((pic, k) => `<img src="../${esc(pic.src)}" alt="" loading="lazy" style="--k:${k}">`).join('')}</span>
+      <span class="ix__count">(${pad(list.length)})</span>
     </a>`;
   };
   return `
 <section class="xp">
   <div class="row xp__head">
     <h1 class="page__title">Projects</h1>
-    <p class="xp__intro small mute">Four areas, one way of working. Open a folder to see its projects.</p>
+    <p class="xp__intro small mute">Four areas, one way of working. Pick one to see its projects.</p>
   </div>
-  <div class="row folds">
-    ${branchList(site).map(folder).join('\n    ')}
-  </div>
+  <nav class="ixs" aria-label="Project areas">
+    ${branchList(site).map(row).join('\n    ')}
+  </nav>
 </section>`;
 }
 
@@ -964,7 +962,7 @@ function branchPage(site, projects, b) {
   return `
 <section class="xp">
   <div class="row xp__head bpage__head">
-    <p class="bpage__back"><a href="../index.html" data-scramble>[← All folders]</a></p>
+    <p class="bpage__back"><a href="../index.html" data-scramble>[← All areas]</a></p>
     <h1 class="page__title bpage__title"><span class="bpage__num">${pad(b.n)}</span>${esc(b.label)}</h1>
     <p class="xp__intro small mute">${t(b.text)}</p>
   </div>
@@ -972,7 +970,7 @@ function branchPage(site, projects, b) {
     ${list.map((p, i) => projectCard(p, i, '../../')).join('\n    ')}
   </div>` : `<div class="row bpage__empty"><p class="small mute">Projects on the way.</p></div>`}
   <a class="row next" href="../${next.tag}/index.html">
-    <p class="small mute">Next folder</p>
+    <p class="small mute">Next area</p>
     <p class="next__title">${esc(next.label)}</p>
   </a>
 </section>`;
