@@ -49,7 +49,6 @@ export default {
         { hex: '#F082C0', name: 'Lid pink' }, { hex: '#C9507A', name: 'Strawberry' }, { hex: '#E2AD2C', name: 'Banana' }, { hex: '#F6F2EC', name: 'White' },
       ],
     }, caption: 'Parts of the 3D study. Reconstructed.' },
-    { image: { src: 'images/freezer-habit/label-unrolled.jpg', alt: 'The label unrolled flat: a wide-topped trapezoid with the drips along the top, the front print and the face centres marked', ratio: '2400/1000' }, caption: 'The label unrolled. Approximate, from the 3D study.', size: 'full' },
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'freezer-habit', caption: 'The pack from the front and side, and the lid from above. Reconstructed.' },
     { collage: [
