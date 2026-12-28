@@ -6,7 +6,7 @@ export default {
   what: 'Concept and packaging for a frozen Danonino',
   context: 'La Llotja · competition organised by Danone',
   kind: 'Academic',
-  categories: ['campaign', 'product'],
+  categories: ['product', 'campaign'],
   line: 'Danonino, the petit suisse we all froze as kids, sold as a push-up ice lolly.',
   notice: 'Academic project, entered in an awards competition organised by Danone. Not a Danone product.',
   approval: null,

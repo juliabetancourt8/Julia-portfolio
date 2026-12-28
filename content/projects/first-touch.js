@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['product'],
+  categories: ['product', 'retail'],
   line: 'A shampoo and its dispenser, presented together as one kit for stores.',
   notice: null,
   approval: 'Confirm with Natulim which images can be shown.',

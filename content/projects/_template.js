@@ -17,7 +17,7 @@ export default {
   context: 'Where it was made',
   kind: 'Professional', // or 'Academic'
   year: '[[year]]',
-  categories: ['packaging'], // from content/site.js → categories
+  categories: ['product'], // first = branch on the Projects page; tags from content/site.js → categories
   line: 'One line about what the design does for the product.',
   notice: null, // always-visible note, e.g. an affiliation disclaimer
   approval: null, // draft-only reminder about permissions

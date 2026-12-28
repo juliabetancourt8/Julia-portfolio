@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['product'],
+  categories: ['product', 'brand'],
   line: 'Updating how a range of household products looks and feels on the shelf.',
   notice: null,
   approval: 'Only include if Natulim agrees to show a before and after. Confirm the materials before keeping this in Sustainability.',

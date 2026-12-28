@@ -27,25 +27,25 @@ export default {
     ],
   },
 
-  // The three ways of thinking the work is organised by (numbered list on home,
-  // filters on the Projects page, labels next to each project).
-  // Every line is backed by real experience (see the CV): Moodka (brand and competitor
-  // analysis for campaigns), Natulim (key messages, claims, content, POS, packaging),
-  // Fedrigoni (product communication, newsletters, content), Totparquet (website).
+  // The four branches the work is organised by (Júlia, 2026-12-28): numbered list on
+  // home, one section each on the Projects page, labels next to each project.
+  // A project's first category is its branch on the Projects page; any others show as
+  // "Also in" links. Every line is backed by real experience (see the CV).
   servicesTitle: ['From the idea', 'to the shelf', 'and the screen'], // middle part in grey
-  servicesNote: 'Research first, then the idea, then the thing. Each project shows how it got there.',
+  servicesNote: 'Four areas, one way of working: research first, then the idea, then the thing.',
   services: [
-    { tag: 'campaign', title: 'Campaign thinking', text: 'Insights, concepts and key messages. Looking at the brand and its competitors before deciding what to say and how.' },
-    { tag: 'product', title: 'Product thinking', text: 'Product, packaging and brand experience: the object, the material, the claim and the moment someone picks it up.' },
-    { tag: 'social', title: 'Social content', text: 'Content and visual communication for brand channels, so the product says the same thing on screen as on the shelf.' },
+    { tag: 'product', title: 'Product & Packaging', text: 'Products, packaging, labelling, collections and concept development.' },
+    { tag: 'brand', title: 'Brand & Graphic Design', text: 'Visual identities, editorial design, corporate materials, catalogues and graphic systems.' },
+    { tag: 'campaign', title: 'Campaigns & Communication', text: 'Creative campaigns, product communication, art direction, social content and storytelling.' },
+    { tag: 'retail', title: 'Retail & Brand Experience', text: 'Point of sale, displays, promotional materials, shop windows and the in-store experience.' },
   ],
 
-  // Shown as small labels next to each project and as filters on the Projects page.
-  // Only categories with at least one project show as a filter.
+  // Same four, as labels next to each project and section titles on the Projects page.
   categories: [
-    { tag: 'campaign', label: 'Campaign thinking' },
-    { tag: 'product', label: 'Product thinking' },
-    { tag: 'social', label: 'Social content' },
+    { tag: 'product', label: 'Product & Packaging' },
+    { tag: 'brand', label: 'Brand & Graphic Design' },
+    { tag: 'campaign', label: 'Campaigns & Communication' },
+    { tag: 'retail', label: 'Retail & Brand Experience' },
   ],
 
   // Drawn as the hand-drawn line under About me, oldest first.

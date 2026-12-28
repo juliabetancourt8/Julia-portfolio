@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['branding', 'communications'],
+  categories: ['brand'],
   line: 'The smallest piece of a brand, and the one people keep in their pocket.',
   notice: null,
   approval: 'Confirm with Natulim. Blur or replace any real names and phone numbers on the cards.',

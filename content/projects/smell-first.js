@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['campaign', 'product'],
+  categories: ['retail', 'campaign'],
   line: 'Letting customers smell a shampoo before they buy it.',
   notice: null,
   approval: 'Confirm with Natulim that this can be shown, and how far it got.',

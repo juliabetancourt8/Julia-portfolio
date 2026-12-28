@@ -6,7 +6,7 @@ export default {
   context: 'Natulim',
   kind: 'Professional',
   year: '[[year]]',
-  categories: ['product', 'campaign'],
+  categories: ['retail'],
   line: 'A display that gives the range its own place in the store.',
   notice: null,
   approval: 'Confirm with Natulim that this can be shown. If only the concept can be shown, label it as a proposal.',

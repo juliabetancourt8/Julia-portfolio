@@ -100,7 +100,6 @@ ${body.includes('data-ruler') ? `<script>${RULER_JS}</script>` : ''}
 ${body.includes('data-show') ? `<script>${SHOW_JS}</script>` : ''}
 ${body.includes('data-drawing') ? `<script>${DRAW_JS}</script>` : ''}
 ${body.includes('data-preview') ? `<script>${PREVIEW_JS}</script>` : ''}
-${body.includes('data-filters') ? `<script>${FILTER_JS}</script>` : ''}
 <script>${VIEW_JS}</script>
 <script>${CLOCK_JS}</script>
 ${body.includes('data-name') ? `<script>${NAME_JS}</script>` : ''}
@@ -774,9 +773,9 @@ function project(site, p, index, next) {
   <div class="row project__head">
     <p class="small mute project__num">${pad(index + 1)}</p>
     <h1 class="display project__title">${p.titleLines ? p.titleLines.map(esc).join('<br>') : esc(p.title)}</h1>
-    ${p.showcase ? `<div class="project__side">${cycle(p.showcase, rel)}<p class="small project__what">${t(p.what)}</p></div>`
-      : p.headImage ? `<div class="project__side"><picture class="project__hero">${p.headImage.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${rel}${esc(p.headImage.still)}">` : ''}<img src="${rel}${esc(p.headImage.src)}" alt="${plain(p.headImage.alt)}"></picture><p class="small project__what">${t(p.what)}</p></div>`
-      : `<p class="small project__what">${t(p.what)}</p>`}
+    ${p.showcase ? `<div class="project__side">${cycle(p.showcase, rel)}<p class="small project__what">${plain(p.what)}</p></div>`
+      : p.headImage ? `<div class="project__side"><picture class="project__hero">${p.headImage.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${rel}${esc(p.headImage.still)}">` : ''}<img src="${rel}${esc(p.headImage.src)}" alt="${plain(p.headImage.alt)}"></picture><p class="small project__what">${plain(p.what)}</p></div>`
+      : `<p class="small project__what">${plain(p.what)}</p>`}
   </div>
   <div class="row project__intro">
     <p class="project__line">${t(p.line)}</p>
@@ -913,57 +912,49 @@ function contactPage(site) {
 </section>`;
 }
 
+// Projects page: one numbered section per branch (site.categories). A project sits in
+// the branch of its first category; its other branches link back to it as "Also in".
 function projectsPage(site, projects) {
-  const used = site.categories.filter((c) => projects.some((p) => p.categories.includes(c.tag)));
   const card = (p, i) => {
     const pic = p.card || (p.cover && p.cover.src && !p.cover.sample ? { src: p.cover.src } : null);
     const year = /\[\[/.test(p.year || '') ? '' : p.year;
     const tag = live(p) ? 'a' : 'div';
-    return `<${tag} class="pcard pcard--${CARD_SIZES[i % 4]}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="../work/${p.slug}/index.html"` : ''} data-tags="${p.categories.join(' ')}">
+    return `<${tag} class="pcard pcard--${CARD_SIZES[i % 4]}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="../work/${p.slug}/index.html"` : ''}>
       <span class="pcard__media${pic && pic.cutout ? ' pcard__media--cutout' : ''}">${
         pic ? `<img src="../${esc(pic.src)}" alt="" loading="lazy">` : `<span class="pcard__empty">${pad(i + 1)}</span>`
       }</span>
-      <span class="pcard__meta"><span class="pcard__title">${esc(p.title)}</span><span class="small mute">${live(p) ? '' : '<span class="soon">Soon</span> · '}${esc(tags(site, p))}${year ? ` · ${esc(year)}` : ''}</span></span>
+      <span class="pcard__meta"><span class="pcard__title">${esc(p.title)}</span><span class="small mute">${live(p) ? '' : '<span class="soon">Soon</span> · '}${plain(p.what)}${year ? ` · ${esc(year)}` : ''}</span></span>
     </${tag}>`;
   };
+  const branches = site.categories.map((c, n) => {
+    const own = projects.filter((p) => p.categories[0] === c.tag);
+    const also = projects.filter((p) => p.categories.indexOf(c.tag) > 0);
+    const text = (site.services.find((s) => s.tag === c.tag) || {}).text || '';
+    return { ...c, n: n + 1, own, also, text };
+  });
+  const alsoLink = (p) => live(p) ? `<a href="../work/${p.slug}/index.html">${esc(p.title)}</a>` : `<span>${esc(p.title)} <span class="soon">Soon</span></span>`;
   return `
 <section class="xp">
   <div class="row xp__head">
     <h1 class="page__title">Projects</h1>
-    <p class="xp__intro small mute">Campaign thinking, product thinking and social content: what I made, and how I got there.</p>
+    <p class="xp__intro small mute">Four areas, one way of working. Each project shows what I made and how I got there.</p>
   </div>
-  <div class="row filters" role="group" aria-label="Filter by area" data-filters>
-    <button type="button" class="filter is-on" data-filter="all">All</button>
-    ${used.map((c) => `<button type="button" class="filter" data-filter="${c.tag}">${esc(c.label)}</button>`).join('')}
-  </div>
-  <div class="pgrid">
-    ${projects.map(card).join('\n    ')}
-  </div>
+  <nav class="row brx" aria-label="Areas">
+    ${branches.map((b) => `<a class="brx__item" href="#${b.tag}"><span class="brx__num">${pad(b.n)}</span><span class="brx__name">${esc(b.label)}</span><span class="brx__count">(${pad(b.own.length + b.also.length)})</span></a>`).join('\n    ')}
+  </nav>
+  ${branches.map((b) => `<section class="br" id="${b.tag}">
+    <div class="row br__head">
+      <p class="br__num">${pad(b.n)}</p>
+      <h2 class="br__title">${esc(b.label)}</h2>
+      <p class="small br__text">${t(b.text)}</p>
+    </div>
+    ${b.own.length ? `<div class="pgrid">
+      ${b.own.map(card).join('\n      ')}
+    </div>` : ''}
+    ${b.also.length ? `<p class="row small br__also"><span class="br__alsolabel">${b.own.length ? 'Also in this area' : 'Projects in this area'}</span><span class="br__alsolist">${b.also.map(alsoLink).join('<span class="br__sep" aria-hidden="true"> / </span>')}</span></p>` : ''}
+  </section>`).join('\n  ')}
 </section>`;
 }
-
-const FILTER_JS = `(function () {
-  var bar = document.querySelector('[data-filters]');
-  var cards = [].slice.call(document.querySelectorAll('.pcard'));
-  var sizes = ${JSON.stringify(CARD_SIZES)};
-  function apply(b) {
-    var f = b.getAttribute('data-filter');
-    bar.querySelectorAll('.filter').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-    var n = 0;
-    cards.forEach(function (c) {
-      var show = f === 'all' || c.getAttribute('data-tags').split(' ').indexOf(f) > -1;
-      c.hidden = !show;
-      if (show) { c.classList.remove('pcard--wide', 'pcard--narrow'); c.classList.add('pcard--' + sizes[n++ % 4]); }
-    });
-  }
-  bar.addEventListener('click', function (e) {
-    var b = e.target.closest('.filter'); if (!b) return;
-    apply(b);
-    history.replaceState(null, '', b.getAttribute('data-filter') === 'all' ? location.pathname : '#' + b.getAttribute('data-filter'));
-  });
-  var start = location.hash && bar.querySelector('[data-filter="' + location.hash.slice(1) + '"]');
-  if (start) apply(start);
-})();`;
 
 function experiencePage(site, projects) {
   return `
@@ -1002,7 +993,7 @@ async function build() {
   };
 
   await write('index.html', layout({ site, rel: '', title: `${site.name} · ${site.role}`, description: site.hero.statement, body: home(site, projects) }));
-  await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Campaign thinking, product thinking and social content projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
+  await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Product and packaging, brand and graphic design, campaigns and communication, retail and brand experience: projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
   await write('contact/index.html', layout({ site, rel: '../', title: `Contact · ${site.name}`, description: "Let's talk.", page: 'contact', body: contactPage(site) }));
   // Experience now lives inside About; the old address forwards there.
   await write('experience/index.html', `<!doctype html><meta charset="utf-8"><title>Experience · ${esc(site.name)}</title><meta http-equiv="refresh" content="0; url=../about/index.html#experience"><link rel="canonical" href="../about/index.html#experience"><a href="../about/index.html#experience">Experience</a>\n`);

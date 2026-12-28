@@ -6,7 +6,7 @@ export default {
   context: 'Fedrigoni Self-Adhesives',
   kind: 'Professional',
   year: '[[years]]',
-  categories: ['campaign'],
+  categories: ['brand', 'campaign'],
   line: 'Showing what a self-adhesive paper can do, with the paper and the finish as part of the message.',
   notice: null,
   approval: 'Confirm which pieces are originals. Anything recreated must say "Reconstructed" in its caption.',
