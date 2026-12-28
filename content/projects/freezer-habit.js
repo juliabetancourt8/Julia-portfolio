@@ -34,21 +34,6 @@ export default {
   story: [
     // Why the push-up: the petit suisse pot next to the new pack, with line drawings over the render.
     { image: { src: 'images/freezer-habit/pot-to-push-up.jpg', alt: 'Four pink fluted petit suisse pots next to the push-up pack, with blue line drawings: a spoon in a pot, a dashed arrow with a snowflake to the push-up, an arrow pushing up from below, and labels for the lid, flutes and taper', ratio: '2400/1500' }, caption: 'Why this shape: from a pot eaten with a spoon to a push-up a child holds in one hand. Generic pots, sketches over the render. Reconstructed.', size: 'full' },
-    { spec: {
-      title: 'Exploded view',
-      image: { src: 'images/freezer-habit/view-explode.webp', alt: 'The lid lifted off the pack, showing the open square top of the body' },
-      items: [
-        ['Lid', 'Square and pink: Danonino, fresa y plátano, 300 g.'],
-        ['Body', 'Tapered: wide under the lid, narrow at the base for a child’s hand.'],
-        ['Flutes', 'Vertical ribs all round, like the petit suisse pot.'],
-        ['Front', 'Drips running down from the lid, strawberry and banana, refréscate con Danone.'],
-        ['Back', 'No print: the Danonino dino’s face in relief, like on the petit suisse pot.'],
-        ['Use', 'Freeze, open, push up from the base.'],
-      ],
-      swatches: [
-        { hex: '#F082C0', name: 'Lid pink' }, { hex: '#C9507A', name: 'Strawberry' }, { hex: '#E2AD2C', name: 'Banana' }, { hex: '#F6F2EC', name: 'White' },
-      ],
-    }, caption: 'Parts of the 3D study. Reconstructed.' },
     // Line drawings straight on the page grid, drawn after the renders (not the original sketches).
     { drawing: 'freezer-habit', caption: 'The pack from the front and side, and the lid from above. Reconstructed.' },
     { collage: [
