@@ -418,27 +418,56 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 
 /* ---------- Projects page: four branches and picture grid ---------- */
 
-/* Index of the four areas under the title: number, name, count, one per column of three. */
-.brx { border-bottom: 1px solid var(--line); }
-.brx__item { grid-column: span 3; display: flex; align-items: baseline; gap: 10px; padding: 16px 0 18px; font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; }
-.brx__num, .brx__count { color: var(--mute); }
-.brx__name { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s; }
-.brx__item:hover .brx__name { text-decoration-color: var(--pen); }
-.brx__item:hover .brx__num { color: var(--pen); }
+/* The four areas as folders. Hover (or focus) lifts small pictures of the folder's
+   projects out of it and tips the front flap forward; on touch screens they peek a little. */
+.folds { padding-block: 110px 120px; row-gap: 56px; border-top: 1px solid var(--line); }
+.fold { grid-column: span 3; display: flex; flex-direction: column; gap: 8px; }
+.fold__box { position: relative; display: block; aspect-ratio: 5 / 4; margin-bottom: 10px; perspective: 900px; }
+.fold__back {
+  position: absolute; inset: 9% 0 0; background: var(--paper); border: 1px solid var(--ink); border-radius: 0 6px 6px 6px;
+}
+.fold__back::before { /* the tab */
+  content: ''; position: absolute; left: -1px; bottom: 100%; width: 42%; height: 12%; min-height: 14px;
+  background: var(--paper); border: 1px solid var(--ink); border-bottom: 0; border-radius: 6px 10px 0 0;
+}
+.fold__peek {
+  position: absolute; left: 50%; bottom: 3%; width: 50%; aspect-ratio: 4 / 5; object-fit: cover; background: #fff;
+  border: 1px solid var(--line);
+  --x: calc((var(--k) - (var(--of) - 1) / 2) * 52%);
+  --r: calc((var(--k) - (var(--of) - 1) / 2) * 9deg);
+  transform: translate(calc(-50% + var(--x) * 0.2), 0) rotate(calc(var(--r) * 0.3));
+  transition: transform 0.5s cubic-bezier(.2, .8, .2, 1.15), box-shadow 0.4s;
+  transition-delay: calc(var(--k) * 40ms);
+}
+.fold__front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 74%; z-index: 2;
+  background: var(--bg); border: 1px solid var(--ink); border-radius: 4px 4px 6px 6px;
+  transform-origin: 50% 100%; transition: transform 0.45s ease, background 0.3s;
+}
+.fold__label { position: absolute; left: 14px; bottom: 10px; font-size: clamp(40px, 4vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--mute); transition: color 0.3s; }
+.fold:hover .fold__front, .fold:focus-visible .fold__front { transform: rotateX(-24deg); }
+.fold:hover .fold__label, .fold:focus-visible .fold__label { color: var(--pen); }
+.fold:hover .fold__peek, .fold:focus-visible .fold__peek { transform: translate(calc(-50% + var(--x)), -78%) rotate(var(--r)); box-shadow: 0 8px 22px rgba(17, 17, 17, 0.14); }
+.fold__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.fold__name { font-size: var(--t-head); letter-spacing: -0.02em; line-height: 1.1; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .2s; }
+.fold:hover .fold__name { text-decoration-color: var(--pen); }
+.fold__count { font-family: var(--mono); font-size: var(--t-small); color: var(--mute); }
+.fold__text { max-width: 30ch; }
+@media (hover: none) {
+  .fold__peek { transform: translate(calc(-50% + var(--x) * 0.6), -14%) rotate(calc(var(--r) * 0.6)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold__peek, .fold__front { transition: none; }
+}
 
-/* One section per area: big mute number, title, short line on what it covers. */
-.br { scroll-margin-top: 60px; border-bottom: 1px solid var(--line); }
-.br__head { padding-block: 96px 8px; align-items: end; }
-.br__num { grid-column: 1 / 3; font-size: clamp(40px, 4vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--mute); }
-.br__title { grid-column: 3 / 9; font-size: clamp(32px, 4.4vw, 72px); font-weight: 400; line-height: 0.95; letter-spacing: -0.045em; }
-.br__text { grid-column: 9 / 13; max-width: 34ch; padding-bottom: 6px; }
-.br__also { padding-block: 0 56px; align-items: baseline; }
-.br__head + .br__also { padding-top: 32px; }
-.br__alsolabel { grid-column: 1 / 3; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--mute); }
-.br__alsolist { grid-column: 3 / 13; font-size: var(--t-head); letter-spacing: -0.02em; }
-.br__alsolist a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .2s; }
-.br__alsolist a:hover { text-decoration-color: var(--pen); }
-.br__sep { color: var(--mute); }
+@media (max-width: 1000px) { .fold { grid-column: span 6; } }
+
+/* A folder's own page. */
+.bpage__head { row-gap: 18px; }
+.bpage__back { grid-column: 1 / -1; font-family: var(--mono); font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.02em; }
+.bpage__title { font-size: clamp(48px, 7vw, 120px); }
+.bpage__num { display: block; font-size: 0.4em; letter-spacing: -0.04em; color: var(--mute); margin-bottom: 0.15em; }
+.bpage__empty { padding-block: 40px 80px; border-top: 1px solid var(--line); }
 .pgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 16px; padding: 24px var(--pad) 80px; }
 .pcard { display: block; min-width: 0; }
 .pcard--wide { grid-column: span 7; }
@@ -657,12 +686,11 @@ a.table__row:hover .table__title { text-decoration: underline; text-decoration-c
 
 @media (max-width: 760px) {
   .pgrid { gap: 32px; }
-  .brx__item { grid-column: span 6; padding-block: 12px; }
-  .br__head { padding-block: 64px 4px; row-gap: 10px; }
-  .br__num { grid-column: 1 / -1; }
-  .br__title, .br__text { grid-column: 1 / -1; }
-  .br__alsolabel, .br__alsolist { grid-column: 1 / -1; }
-  .br__also { row-gap: 6px; padding-bottom: 40px; }
+  .fold { grid-column: span 2; }
+  .folds { row-gap: 40px; padding-block: 48px 72px; }
+  .fold__meta { flex-direction: column; gap: 2px; }
+  .fold__name { font-size: 18px; }
+  .fold__text { display: none; }
   .pcard--wide, .pcard--narrow { grid-column: 1 / -1; }
   .pcard--narrow .pcard__media { aspect-ratio: 4 / 3; }
   .pcard__meta { flex-direction: column; gap: 2px; }

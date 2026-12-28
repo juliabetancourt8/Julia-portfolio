@@ -647,7 +647,7 @@ function lenses(site, projects, rel) {
       <h3 class="service__title">${t(s.title)}</h3>
       <p class="small service__text">${t(s.text)}</p>
       <span class="small service__link"${count ? '' : ' aria-hidden="true"'}>${count ? 'See projects <span aria-hidden="true">→</span>' : '&nbsp;'}</span>`;
-        return `<li class="service">${count ? `<a class="service__in" href="${rel}projects/index.html#${s.tag}">${inner}</a>` : `<div class="service__in">${inner}</div>`}</li>`;
+        return `<li class="service">${count ? `<a class="service__in" href="${rel}projects/${s.tag}/index.html">${inner}</a>` : `<div class="service__in">${inner}</div>`}</li>`;
       })
       .join('\n    ')}
   </ol>
@@ -837,7 +837,7 @@ function cvPage(site, projects) {
     <div class="tband__col"><p class="mono mute">Languages</p><ul>${cv.languages.map(([k, v]) => `<li>${t(k)} <span class="mute">${t(v)}</span></li>`).join('')}</ul></div></div>`;
   const lensList = `<ul class="cvx__list">${site.services.map((sv) => {
     const count = projects.filter((p) => p.categories.includes(sv.tag)).length;
-    return `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(sv.title)}</span>${count ? `<br><a class="cvx__mute cvx__link" href="../projects/index.html#${sv.tag}">See projects ↗</a>` : ''}</p><p class="cvx__text">${t(sv.text)}</p></li>`;
+    return `<li class="cvx__item"><p class="cvx__mono"><span class="cvx__ink">${t(sv.title)}</span>${count ? `<br><a class="cvx__mute cvx__link" href="../projects/${sv.tag}/index.html">See projects ↗</a>` : ''}</p><p class="cvx__text">${t(sv.text)}</p></li>`;
   }).join('')}</ul>`;
   return `
 <section class="row ab">
@@ -912,47 +912,69 @@ function contactPage(site) {
 </section>`;
 }
 
-// Projects page: one numbered section per branch (site.categories). A project sits in
-// the branch of its first category; its other branches link back to it as "Also in".
-function projectsPage(site, projects) {
-  const card = (p, i) => {
-    const pic = p.card || (p.cover && p.cover.src && !p.cover.sample ? { src: p.cover.src } : null);
-    const year = /\[\[/.test(p.year || '') ? '' : p.year;
-    const tag = live(p) ? 'a' : 'div';
-    return `<${tag} class="pcard pcard--${CARD_SIZES[i % 4]}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="../work/${p.slug}/index.html"` : ''}>
+// Projects page: the four areas (site.categories) as folders. Hovering a folder
+// lifts small pictures of its projects out of it; clicking opens the folder's page
+// (projects/<tag>/), which lists every project tagged with that area.
+const branchList = (site) => site.categories.map((c, n) => ({ ...c, n: n + 1, text: (site.services.find((s) => s.tag === c.tag) || {}).text || '' }));
+const inBranch = (projects, tag) => projects.filter((p) => p.categories.includes(tag));
+const cardPic = (p) => p.card || (p.cover && p.cover.src && !p.cover.sample ? { src: p.cover.src } : null);
+
+function projectCard(p, i, rel) {
+  const pic = cardPic(p);
+  const year = /\[\[/.test(p.year || '') ? '' : p.year;
+  const tag = live(p) ? 'a' : 'div';
+  return `<${tag} class="pcard pcard--${CARD_SIZES[i % 4]}${live(p) ? '' : ' is-soon'}"${live(p) ? ` href="${rel}work/${p.slug}/index.html"` : ''}>
       <span class="pcard__media${pic && pic.cutout ? ' pcard__media--cutout' : ''}">${
-        pic ? `<img src="../${esc(pic.src)}" alt="" loading="lazy">` : `<span class="pcard__empty">${pad(i + 1)}</span>`
+        pic ? `<img src="${rel}${esc(pic.src)}" alt="" loading="lazy">` : `<span class="pcard__empty">${pad(i + 1)}</span>`
       }</span>
       <span class="pcard__meta"><span class="pcard__title">${esc(p.title)}</span><span class="small mute">${live(p) ? '' : '<span class="soon">Soon</span> · '}${plain(p.what)}${year ? ` · ${esc(year)}` : ''}</span></span>
     </${tag}>`;
+}
+
+function projectsPage(site, projects) {
+  const folder = (b) => {
+    const list = inBranch(projects, b.tag);
+    const pics = list.map(cardPic).filter(Boolean).slice(0, 3);
+    return `<a class="fold" href="${b.tag}/index.html">
+      <span class="fold__box${pics.length ? '' : ' fold__box--empty'}" aria-hidden="true">
+        <span class="fold__back"></span>
+        ${pics.map((pic, k) => `<img class="fold__peek" src="../${esc(pic.src)}" alt="" loading="lazy" style="--k:${k};--of:${pics.length}">`).join('')}
+        <span class="fold__front"><span class="fold__label">${pad(b.n)}</span></span>
+      </span>
+      <span class="fold__meta"><span class="fold__name">${esc(b.label)}</span><span class="fold__count">(${pad(list.length)})</span></span>
+      <span class="small mute fold__text">${t(b.text)}</span>
+    </a>`;
   };
-  const branches = site.categories.map((c, n) => {
-    const own = projects.filter((p) => p.categories[0] === c.tag);
-    const also = projects.filter((p) => p.categories.indexOf(c.tag) > 0);
-    const text = (site.services.find((s) => s.tag === c.tag) || {}).text || '';
-    return { ...c, n: n + 1, own, also, text };
-  });
-  const alsoLink = (p) => live(p) ? `<a href="../work/${p.slug}/index.html">${esc(p.title)}</a>` : `<span>${esc(p.title)} <span class="soon">Soon</span></span>`;
   return `
 <section class="xp">
   <div class="row xp__head">
     <h1 class="page__title">Projects</h1>
-    <p class="xp__intro small mute">Four areas, one way of working. Each project shows what I made and how I got there.</p>
+    <p class="xp__intro small mute">Four areas, one way of working. Open a folder to see its projects.</p>
   </div>
-  <nav class="row brx" aria-label="Areas">
-    ${branches.map((b) => `<a class="brx__item" href="#${b.tag}"><span class="brx__num">${pad(b.n)}</span><span class="brx__name">${esc(b.label)}</span><span class="brx__count">(${pad(b.own.length + b.also.length)})</span></a>`).join('\n    ')}
-  </nav>
-  ${branches.map((b) => `<section class="br" id="${b.tag}">
-    <div class="row br__head">
-      <p class="br__num">${pad(b.n)}</p>
-      <h2 class="br__title">${esc(b.label)}</h2>
-      <p class="small br__text">${t(b.text)}</p>
-    </div>
-    ${b.own.length ? `<div class="pgrid">
-      ${b.own.map(card).join('\n      ')}
-    </div>` : ''}
-    ${b.also.length ? `<p class="row small br__also"><span class="br__alsolabel">${b.own.length ? 'Also in this area' : 'Projects in this area'}</span><span class="br__alsolist">${b.also.map(alsoLink).join('<span class="br__sep" aria-hidden="true"> / </span>')}</span></p>` : ''}
-  </section>`).join('\n  ')}
+  <div class="row folds">
+    ${branchList(site).map(folder).join('\n    ')}
+  </div>
+</section>`;
+}
+
+function branchPage(site, projects, b) {
+  const list = inBranch(projects, b.tag);
+  const all = branchList(site);
+  const next = all[b.n % all.length];
+  return `
+<section class="xp">
+  <div class="row xp__head bpage__head">
+    <p class="bpage__back"><a href="../index.html" data-scramble>[← All folders]</a></p>
+    <h1 class="page__title bpage__title"><span class="bpage__num">${pad(b.n)}</span>${esc(b.label)}</h1>
+    <p class="xp__intro small mute">${t(b.text)}</p>
+  </div>
+  ${list.length ? `<div class="pgrid">
+    ${list.map((p, i) => projectCard(p, i, '../../')).join('\n    ')}
+  </div>` : `<div class="row bpage__empty"><p class="small mute">Projects on the way.</p></div>`}
+  <a class="row next" href="../${next.tag}/index.html">
+    <p class="small mute">Next folder</p>
+    <p class="next__title">${esc(next.label)}</p>
+  </a>
 </section>`;
 }
 
@@ -994,6 +1016,8 @@ async function build() {
 
   await write('index.html', layout({ site, rel: '', title: `${site.name} · ${site.role}`, description: site.hero.statement, body: home(site, projects) }));
   await write('projects/index.html', layout({ site, rel: '../', title: `Projects · ${site.name}`, description: 'Product and packaging, brand and graphic design, campaigns and communication, retail and brand experience: projects by Júlia Betancourt.', page: 'projects', body: projectsPage(site, projects) }));
+  for (const b of branchList(site))
+    await write(`projects/${b.tag}/index.html`, layout({ site, rel: '../../', title: `${b.label} · Projects · ${site.name}`, description: b.text, page: 'projects', body: branchPage(site, projects, b) }));
   await write('contact/index.html', layout({ site, rel: '../', title: `Contact · ${site.name}`, description: "Let's talk.", page: 'contact', body: contactPage(site) }));
   // Experience now lives inside About; the old address forwards there.
   await write('experience/index.html', `<!doctype html><meta charset="utf-8"><title>Experience · ${esc(site.name)}</title><meta http-equiv="refresh" content="0; url=../about/index.html#experience"><link rel="canonical" href="../about/index.html#experience"><a href="../about/index.html#experience">Experience</a>\n`);
