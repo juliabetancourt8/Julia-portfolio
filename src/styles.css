@@ -1040,6 +1040,6 @@ html.is-loading body { overflow: hidden; }
 .figure--bare .figure__frame img { object-fit: contain; }
 
 /* cut-out product above the one-line description in the project head */
-.project__hero { display: block; width: min(100%, 190px); margin-bottom: 18px; }
+.project__hero { display: block; width: min(100%, 150px); margin-bottom: 14px; }
 .project__hero img { width: 100%; height: auto; display: block; }
 @media (max-width: 760px) { .project__hero { width: 38%; } }

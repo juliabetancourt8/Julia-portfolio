@@ -759,7 +759,7 @@ function project(site, p, index, next) {
 <article class="project">
   <div class="row project__head">
     <p class="small mute project__num">${pad(index + 1)}</p>
-    <h1 class="display project__title">${esc(p.title)}</h1>
+    <h1 class="display project__title">${p.titleLines ? p.titleLines.map(esc).join('<br>') : esc(p.title)}</h1>
     ${p.showcase ? `<div class="project__side">${cycle(p.showcase, rel)}<p class="small project__what">${t(p.what)}</p></div>`
       : p.headImage ? `<div class="project__side"><picture class="project__hero">${p.headImage.still ? `<source media="(prefers-reduced-motion: reduce)" srcset="${rel}${esc(p.headImage.still)}">` : ''}<img src="${rel}${esc(p.headImage.src)}" alt="${plain(p.headImage.alt)}"></picture><p class="small project__what">${t(p.what)}</p></div>`
       : `<p class="small project__what">${t(p.what)}</p>`}

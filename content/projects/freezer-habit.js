@@ -2,6 +2,7 @@ export default {
   slug: 'freezer-habit',
   order: 2.5,
   title: 'Freezer Habit',
+  titleLines: ['Freezer', 'Habit'],   // two lines in the page head, like Family Likeness
   what: 'Concept and packaging for a frozen Danonino',
   context: 'La Llotja · competition organised by Danone',
   kind: 'Academic',
